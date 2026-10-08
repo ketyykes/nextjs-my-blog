@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案概述
 
-「水土曜來了」技術部落格的 Next.js 15 版本，從 Gatsby 5 遷移而來。包含 120+ 篇技術文章，主題涵蓋 JavaScript、React、D3.js、TypeScript、AI/LLM 等。
+「水土曜來了」技術部落格的 Next.js 16 版本，從 Gatsby 5 遷移而來。包含 120+ 篇技術文章，主題涵蓋 JavaScript、React、D3.js、TypeScript、AI/LLM 等。
 
 ## 開發指令
 
@@ -32,7 +32,7 @@ npx shadcn@latest add [component-name]
 
 ### 技術堆疊
 
-- **框架**: Next.js 15 (App Router) + React 19
+- **框架**: Next.js 16 (App Router) + React 19
 - **樣式**: Tailwind CSS v4 + shadcn/ui (New York style)
 - **內容管理**: Content Collections + Shiki 語法高亮
 - **測試**: Vitest (單元) + Playwright (E2E)
