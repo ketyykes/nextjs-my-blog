@@ -1,10 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { Footer } from '../footer'
 
 describe('Footer', () => {
-  const originalDate = global.Date
-
   beforeEach(() => {
     // Mock Date to return a consistent year
     vi.useFakeTimers()
@@ -13,7 +11,6 @@ describe('Footer', () => {
 
   afterEach(() => {
     vi.useRealTimers()
-    global.Date = originalDate
   })
 
   it('should render the footer element', () => {
@@ -26,9 +23,12 @@ describe('Footer', () => {
     expect(screen.getByText(/© 2024/)).toBeInTheDocument()
   })
 
-  it('should display the site name', () => {
+  it('should display the site name as a link to home', () => {
     render(<Footer />)
-    expect(screen.getByText(/水土曜來了/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '水土曜來了' })).toHaveAttribute(
+      'href',
+      '/'
+    )
   })
 
   it('should display all rights reserved text', () => {
@@ -36,23 +36,35 @@ describe('Footer', () => {
     expect(screen.getByText(/All rights reserved/)).toBeInTheDocument()
   })
 
-  it('should have correct styling classes', () => {
+  it('should render internal navigation links', () => {
+    render(<Footer />)
+    const nav = screen.getByRole('navigation', { name: '頁尾導覽' })
+
+    expect(within(nav).getByRole('link', { name: '技術文章' })).toHaveAttribute('href', '/tech-page')
+    expect(within(nav).getByRole('link', { name: '作品集' })).toHaveAttribute('href', '/portfolio')
+    expect(within(nav).getByRole('link', { name: '攝影集' })).toHaveAttribute('href', '/photo')
+    expect(within(nav).getByRole('link', { name: '關於我' })).toHaveAttribute('href', '/about')
+    expect(within(nav).getByRole('link', { name: '標籤' })).toHaveAttribute('href', '/tags')
+  })
+
+  it('should open external links in a new tab safely', () => {
+    render(<Footer />)
+    const notesLink = screen.getByRole('link', { name: '筆記站' })
+    const githubLink = screen.getByRole('link', { name: 'GitHub' })
+
+    expect(notesLink).toHaveAttribute('href', 'https://note.wedsatcoming.com')
+    expect(githubLink).toHaveAttribute('href', 'https://github.com/ketyykes')
+    for (const link of [notesLink, githubLink]) {
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+  })
+
+  it('should have border and background styling', () => {
     const { container } = render(<Footer />)
     const footer = container.querySelector('footer')
     expect(footer).toHaveClass('border-t')
     expect(footer).toHaveClass('bg-background')
-  })
-
-  it('should have centered text', () => {
-    const { container } = render(<Footer />)
-    const textDiv = container.querySelector('.text-center')
-    expect(textDiv).toBeInTheDocument()
-  })
-
-  it('should have muted text color', () => {
-    const { container } = render(<Footer />)
-    const textDiv = container.querySelector('.text-muted-foreground')
-    expect(textDiv).toBeInTheDocument()
   })
 
   it('should update year when date changes', () => {

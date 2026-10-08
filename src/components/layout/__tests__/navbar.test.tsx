@@ -179,6 +179,27 @@ describe('Navbar', () => {
     })
   })
 
+  it('should stay hidden when scroll position jitters by less than the threshold', async () => {
+    const { container } = render(<Navbar />)
+    const nav = container.querySelector('nav')
+
+    Object.defineProperty(window, 'scrollY', { value: 200, writable: true })
+    fireEvent.scroll(window)
+
+    await waitFor(() => {
+      expect(nav).toHaveClass('-translate-y-full')
+    })
+
+    // 平滑捲動收尾：位置不變或只動 1px，不應誤判為往上捲
+    for (const value of [200, 201, 201, 200]) {
+      Object.defineProperty(window, 'scrollY', { value, writable: true })
+      fireEvent.scroll(window)
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    }
+
+    expect(nav).toHaveClass('-translate-y-full')
+  })
+
   it('should always show when scroll position is less than 50', async () => {
     const { container } = render(<Navbar />)
     const nav = container.querySelector('nav')
