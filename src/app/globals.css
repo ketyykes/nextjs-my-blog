@@ -10,6 +10,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-noto-serif-tc), 'Songti TC', serif;
+  --font-display: var(--font-cinzel), var(--font-noto-serif-tc), serif;
+  --color-gold: var(--gold);
+  --color-parchment: var(--parchment);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,26 +49,96 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* 星圖觀測站主題動畫 */
+@theme {
+  --animate-orbit: orbit 40s linear infinite;
+  --animate-orbit-fast: orbit 14s linear infinite;
+  --animate-orbit-slow: orbit 240s linear infinite;
+  --animate-comet: comet 2.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-draw: draw 1.2s ease-in-out both;
+  --animate-glyph-fade: glyph-fade 0.5s ease-out both;
+
+  /* 搭配 pathLength="1" 與 stroke-dasharray="1" 的筆劃描繪 */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes glyph-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes comet {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(260%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  /* 黃銅金（淺色模式需在白底維持可讀對比） */
+  --gold: oklch(0.52 0.1 75);
+  /* 古星圖羊皮紙 */
+  --parchment: oklch(0.945 0.028 85);
+  /* 全站背景的星雲色暈（淺色模式是淡淡的黃銅與墨色暈染） */
+  --nebula-a: oklch(0.8 0.07 75 / 0.22);
+  --nebula-b: oklch(0.7 0.04 260 / 0.12);
+  /* 淺色模式整站是羊皮紙底、墨色文字 */
+  --background: oklch(0.965 0.018 85);
+  --foreground: oklch(0.2 0.035 260);
+  --card: oklch(0.985 0.012 85);
+  --card-foreground: oklch(0.2 0.035 260);
+  --popover: oklch(0.985 0.012 85);
+  --popover-foreground: oklch(0.2 0.035 260);
+  --primary: oklch(0.24 0.045 262);
+  --primary-foreground: oklch(0.97 0.015 85);
+  --secondary: oklch(0.925 0.025 82);
+  --secondary-foreground: oklch(0.24 0.045 262);
+  --muted: oklch(0.925 0.025 82);
+  --muted-foreground: oklch(0.47 0.035 65);
+  --accent: oklch(0.915 0.03 82);
+  --accent-foreground: oklch(0.24 0.045 262);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.86 0.03 80);
+  --input: oklch(0.86 0.03 80);
+  --ring: oklch(0.6 0.09 75);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -81,6 +155,10 @@
 }
 
 .dark {
+  --gold: oklch(0.8 0.1 85);
+  --parchment: oklch(0.129 0.042 264.695);
+  --nebula-a: oklch(0.35 0.14 300 / 0.28);
+  --nebula-b: oklch(0.42 0.1 220 / 0.18);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);

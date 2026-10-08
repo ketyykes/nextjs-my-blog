@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Noto_Serif_TC, Cinzel } from 'next/font/google'
 import { allArticles } from 'content-collections'
 import './globals.css'
 import { ThemeProvider } from '@/components/shared'
-import { Header, Footer } from '@/components/layout'
+import { Header, Footer, CosmicBackdrop } from '@/components/layout'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -12,6 +12,19 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
+  subsets: ['latin'],
+})
+
+/** 標題用宋體：中文字檔切片龐大，不預載，依 unicode-range 按需下載 */
+const notoSerifTC = Noto_Serif_TC({
+  variable: '--font-noto-serif-tc',
+  subsets: ['latin'],
+  preload: false,
+})
+
+/** 古星圖風格的拉丁字標籤 */
+const cinzel = Cinzel({
+  variable: '--font-cinzel',
   subsets: ['latin'],
 })
 
@@ -85,7 +98,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${notoSerifTC.variable} ${cinzel.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
@@ -93,6 +106,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <CosmicBackdrop />
           <div className="flex min-h-screen flex-col">
             <Header articles={articles} />
             <main className="flex-1 pt-16">{children}</main>

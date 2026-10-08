@@ -1,4 +1,5 @@
 export { Header } from './header'
 export { Navbar } from './navbar'
-export { Banner } from './banner'
+export { PageHeader } from './page-header'
+export { CosmicBackdrop } from './cosmic-backdrop'
 export { Footer } from './footer'

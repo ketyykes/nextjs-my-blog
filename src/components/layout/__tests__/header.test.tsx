@@ -11,10 +11,6 @@ vi.mock('../navbar', () => ({
   ),
 }))
 
-vi.mock('../banner', () => ({
-  Banner: () => <div data-testid="banner">Banner</div>,
-}))
-
 describe('Header', () => {
   it('should render without crashing', () => {
     render(<Header />)
@@ -24,11 +20,6 @@ describe('Header', () => {
   it('should render the Navbar component', () => {
     render(<Header />)
     expect(screen.getByTestId('navbar')).toBeInTheDocument()
-  })
-
-  it('should render the Banner component', () => {
-    render(<Header />)
-    expect(screen.getByTestId('banner')).toBeInTheDocument()
   })
 
   it('should pass articles to Navbar when provided', () => {
