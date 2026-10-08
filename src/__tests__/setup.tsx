@@ -1,6 +1,11 @@
 import '@testing-library/jest-dom'
 import { vi } from 'vitest'
 import React from 'react'
+import { MotionGlobalConfig } from 'framer-motion'
+
+// happy-dom 的 Web Animations API 在動畫被取消時會拋出未處理的 AbortError，
+// 測試環境直接跳過 framer-motion 動畫（立即套用最終狀態）
+MotionGlobalConfig.skipAnimations = true
 
 // Mock next/navigation
 vi.mock('next/navigation', () => ({

@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import dayjs from 'dayjs'
-import { Badge } from '@/components/ui/badge'
+import { CelestialIcon, WEEKDAY_ICONS, WEEKDAY_KANJI } from '@/components/icons'
+import { SectionHeading } from './section-heading'
 
 interface FeaturedArticle {
   title: string
@@ -17,83 +17,79 @@ interface FeaturedArticlesProps {
   articles: FeaturedArticle[]
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' as const },
-  },
-}
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
   if (articles.length === 0) return null
 
   return (
-    <section className="py-24">
+    <section className="relative py-28">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
-          <h2 className="text-3xl font-bold md:text-4xl">精選文章</h2>
-          <p className="mt-3 text-muted-foreground">
-            最新的技術筆記與心得
-          </p>
-        </motion.div>
+        <SectionHeading
+          latin="DIARIVM"
+          title="最新觀測紀錄"
+          description="最新的技術筆記與心得"
+        />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {articles.map((article) => (
-            <motion.div key={article.slug} variants={cardVariants}>
-              <Link
-                href={`/tech-page/${article.slug}`}
-                className="group block"
+        <ol className="mx-auto max-w-5xl border-t border-border/60">
+          {articles.map((article, index) => {
+            const date = dayjs(article.date)
+            const weekday = date.day()
+
+            return (
+              <motion.li
+                key={article.slug}
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.7, delay: index * 0.07, ease: EASE_OUT }}
               >
-                <div className="h-full rounded-xl border border-border/50 bg-card/50 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
-                  <time className="text-xs text-muted-foreground">
-                    {dayjs(article.date).format('YYYY-MM-DD')}
-                  </time>
+                <Link
+                  href={`/tech-page/${article.slug}`}
+                  className="group relative grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 overflow-hidden border-b border-border/60 px-2 py-5 md:grid-cols-[10rem_1fr_auto_auto] md:px-4"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-gold/10 via-gold/5 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
+                  />
 
-                  <h3 className="mt-2 line-clamp-2 text-base font-semibold leading-snug transition-colors group-hover:text-primary">
+                  <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors duration-500 group-hover:text-gold">
+                    <CelestialIcon
+                      name={WEEKDAY_ICONS[weekday]}
+                      className="size-4 text-gold/80"
+                    />
+                    <time dateTime={date.format('YYYY-MM-DD')}>
+                      {date.format('YYYY.MM.DD')}
+                    </time>
+                    <span className="text-muted-foreground/70">
+                      {WEEKDAY_KANJI[weekday]}
+                    </span>
+                  </div>
+
+                  <h3 className="col-span-2 row-start-2 line-clamp-2 text-base font-medium leading-snug transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-gold md:col-span-1 md:row-start-auto md:text-lg">
                     {article.title}
                   </h3>
 
-                  {article.tags.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {article.tags.slice(0, 2).map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="secondary"
-                          className="text-xs"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+                  <div className="hidden gap-3 md:flex">
+                    {article.tags.slice(0, 2).map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[11px] tracking-wider text-muted-foreground"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <CelestialIcon
+                    name="arrow-right"
+                    className="size-5 -translate-x-2 text-gold opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
+                  />
+                </Link>
+              </motion.li>
+            )
+          })}
+        </ol>
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -104,10 +100,13 @@ export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
         >
           <Link
             href="/tech-page"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-muted-foreground transition-colors hover:text-gold"
           >
             查看全部文章
-            <ArrowRight className="h-4 w-4" />
+            <CelestialIcon
+              name="arrow-right"
+              className="size-5 transition-transform duration-500 group-hover:translate-x-1"
+            />
           </Link>
         </motion.div>
       </div>

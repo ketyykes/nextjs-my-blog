@@ -1,9 +1,10 @@
 import { getSortedArticles } from '@/lib/articles'
 import {
+  HomeShell,
   HeroSection,
-  NavigationCards,
+  ObservatoryIndex,
   FeaturedArticles,
-  CtaSection,
+  OriginSection,
 } from '@/components/home'
 
 const FEATURED_COUNT = 6
@@ -19,11 +20,11 @@ export default function Home() {
     }))
 
   return (
-    <>
+    <HomeShell>
       <HeroSection />
-      <NavigationCards />
+      <ObservatoryIndex />
       <FeaturedArticles articles={articles} />
-      <CtaSection />
-    </>
+      <OriginSection />
+    </HomeShell>
   )
 }
