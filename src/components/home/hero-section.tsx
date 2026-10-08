@@ -13,6 +13,8 @@ export function HeroSection() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // next-themes 官方建議的 hydration-safe mounted 模式
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 

@@ -92,5 +92,5 @@ const articles = defineCollection({
 })
 
 export default defineConfig({
-  collections: [articles],
+  content: [articles],
 })
