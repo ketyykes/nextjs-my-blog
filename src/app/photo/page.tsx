@@ -1,4 +1,5 @@
 import { PhotoAlbum } from '@/components/photo'
+import { PageHeader } from '@/components/layout'
 
 export const metadata = {
   title: '攝影集',
@@ -7,10 +8,13 @@ export const metadata = {
 
 export default function PhotoPage() {
   return (
-    <div>
-      <h1 className="container mx-auto px-4 pt-8 text-3xl font-bold">
-        攝影集
-      </h1>
+    <div className="pb-8">
+      <PageHeader
+        latin="LUNA"
+        title="攝影集"
+        icon="moon"
+        description="月亮反射太陽的光，相機留下光的記憶"
+      />
       <PhotoAlbum />
     </div>
   )

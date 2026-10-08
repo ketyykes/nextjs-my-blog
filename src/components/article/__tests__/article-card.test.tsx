@@ -20,6 +20,12 @@ describe('ArticleCard', () => {
     expect(screen.getByText('2024-01-15 Mon')).toBeInTheDocument()
   })
 
+  it('should mark the weekday of the publish date', () => {
+    render(<ArticleCard {...defaultProps} />)
+    // 2024-01-15 是星期一（月曜日）
+    expect(screen.getByTitle('月曜日')).toBeInTheDocument()
+  })
+
   it('should have correct link href', () => {
     render(<ArticleCard {...defaultProps} />)
     const link = screen.getByRole('link')

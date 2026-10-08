@@ -101,10 +101,11 @@ describe('PortfolioTabs', () => {
     expect(tabs).toHaveClass('w-full')
   })
 
-  it('should have grid layout for cards', () => {
+  it('should have masonry column layout for cards', () => {
     const { container } = render(<PortfolioTabs />)
-    const grid = container.querySelector('.grid')
-    expect(grid).toBeInTheDocument()
+    const columns = container.querySelector('.columns-1')
+    expect(columns).toBeInTheDocument()
+    expect(columns).toHaveClass('sm:columns-2', 'lg:columns-3')
   })
 
   it('should have horizontal orientation', () => {

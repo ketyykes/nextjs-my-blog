@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { ArticleCard } from '@/components/article'
+import { PageHeader } from '@/components/layout'
 import {
   getAllUniqueTags,
   tagToSlug,
@@ -43,10 +44,14 @@ export default async function TagPage({ params }: PageProps) {
   const articles = getArticlesByTag(originalTag)
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold">標籤：{originalTag}</h1>
-      <p className="mb-8 text-muted-foreground">共 {articles.length} 篇文章</p>
-      <div className="space-y-4">
+    <div className="container mx-auto px-4 pb-16">
+      <PageHeader
+        latin="CONSTELLATIO"
+        title={`標籤：${originalTag}`}
+        icon="star"
+        description={`共 ${articles.length} 篇文章`}
+      />
+      <div className="mx-auto max-w-3xl space-y-4">
         {articles.map((article) => (
           <ArticleCard
             key={article._meta.path}

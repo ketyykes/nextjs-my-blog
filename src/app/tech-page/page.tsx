@@ -1,4 +1,5 @@
 import { ArticleCard, Pager } from '@/components/article'
+import { PageHeader } from '@/components/layout'
 import { getSortedArticles } from '@/lib/articles'
 import { ARTICLES_PER_PAGE } from '@/lib/constants'
 
@@ -8,9 +9,14 @@ export default function TechPage() {
   const paginatedArticles = sortedArticles.slice(0, ARTICLES_PER_PAGE)
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold">技術文章</h1>
-      <div className="space-y-4">
+    <div className="container mx-auto px-4 pb-16">
+      <PageHeader
+        latin="MERCURIUS"
+        title="技術文章"
+        icon="mercury"
+        description={`心智與邏輯的觀測紀錄，共 ${sortedArticles.length} 篇`}
+      />
+      <div className="mx-auto max-w-3xl space-y-4">
         {paginatedArticles.map((article) => (
           <ArticleCard
             key={article._meta.path}

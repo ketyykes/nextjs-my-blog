@@ -147,7 +147,7 @@ describe('PhotoAlbum', () => {
     expect(mainContainer).toHaveClass('container')
     expect(mainContainer).toHaveClass('mx-auto')
     expect(mainContainer).toHaveClass('px-4')
-    expect(mainContainer).toHaveClass('py-8')
+    expect(mainContainer).toHaveClass('pb-8')
   })
 
   it('should update progress when an image loads', async () => {
