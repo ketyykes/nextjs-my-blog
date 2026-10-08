@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test'
 import {
-  checkPageLoads,
   collectAllLinks,
   generatePaginationPaths,
   calculateTotalPages,
@@ -29,7 +28,7 @@ test.describe('文章頁面連結收集', () => {
       // 收集該頁的文章連結
       const links = await collectAllLinks(
         page,
-        '[class*="card"] a[href^="/tech-page/"]'
+        'a[href^="/tech-page/"]:has([data-slot="card"])'
       )
       allArticleLinks.push(...links)
     }
@@ -51,7 +50,7 @@ test.describe('文章頁面批次驗證', () => {
     // 收集該頁的文章連結
     const links = await collectAllLinks(
       page,
-      '[class*="card"] a[href^="/tech-page/"]'
+      'a[href^="/tech-page/"]:has([data-slot="card"])'
     )
 
     const results: { link: string; status: number | null }[] = []
@@ -105,7 +104,7 @@ test.describe('文章頁面內容驗證', () => {
   test('文章頁面應該有正確的結構', async ({ page }) => {
     // 導航到第一篇文章
     await page.goto('/tech-page')
-    const firstLink = page.locator('[class*="card"] a[href^="/tech-page/"]').first()
+    const firstLink = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])').first()
     await firstLink.click()
 
     // 應該有文章標題 (h1)
@@ -123,7 +122,7 @@ test.describe('文章頁面內容驗證', () => {
 
   test('文章頁面應該有返回連結', async ({ page }) => {
     await page.goto('/tech-page')
-    const firstLink = page.locator('[class*="card"] a[href^="/tech-page/"]').first()
+    const firstLink = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])').first()
     const articleUrl = await firstLink.getAttribute('href')
     await firstLink.click()
 
@@ -131,7 +130,10 @@ test.describe('文章頁面內容驗證', () => {
     await expect(page).toHaveURL(articleUrl!)
 
     // 應該能透過導航列返回文章列表
-    const techPageLink = page.locator('nav').locator('a', { hasText: '技術文章' })
+    const techPageLink = page
+      .locator('nav')
+      .locator('a', { hasText: '技術文章' })
+      .first()
     await techPageLink.click()
 
     await expect(page).toHaveURL('/tech-page')
@@ -144,7 +146,7 @@ test.describe('文章連結格式驗證', () => {
 
     const links = await collectAllLinks(
       page,
-      '[class*="card"] a[href^="/tech-page/"]'
+      'a[href^="/tech-page/"]:has([data-slot="card"])'
     )
 
     for (const link of links) {
@@ -172,7 +174,7 @@ test.describe('隨機文章抽樣測試', () => {
     // 收集第一頁的文章連結
     const links = await collectAllLinks(
       page,
-      '[class*="card"] a[href^="/tech-page/"]'
+      'a[href^="/tech-page/"]:has([data-slot="card"])'
     )
 
     // 抽樣 5 篇
@@ -218,7 +220,7 @@ test.describe('隨機文章抽樣測試', () => {
 test.describe('文章頁面 SEO 驗證', () => {
   test('文章頁面應該有 meta title', async ({ page }) => {
     await page.goto('/tech-page')
-    const firstLink = page.locator('[class*="card"] a[href^="/tech-page/"]').first()
+    const firstLink = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])').first()
     await firstLink.click()
 
     const title = await page.title()
@@ -235,14 +237,14 @@ test.describe('文章頁面 SEO 驗證', () => {
       .first()
       .textContent()
 
-    // 點擊進入文章
-    const firstLink = page.locator('[class*="card"] a[href^="/tech-page/"]').first()
+    // 點擊進入文章，等待客戶端導航完成再讀 title
+    const firstLink = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])').first()
     await firstLink.click()
+    await expect(page).toHaveURL(/\/tech-page\/\d{4}-/)
 
     // 頁面 title 應該包含文章標題
     const pageTitle = await page.title()
-
-    // 至少應該有標題存在
     expect(pageTitle.length).toBeGreaterThan(0)
+    expect(pageTitle).toContain(cardTitle?.trim() ?? '')
   })
 })

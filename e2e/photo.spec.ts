@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test'
 
 test.describe('攝影集頁面', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/photo')
+    // 不等待 load 事件：/photo 的大量 Cloudinary 圖片
+    // 在平行測試時可能下載逾時，DOM 就緒即可開始斷言
+    await page.goto('/photo', { waitUntil: 'domcontentloaded' })
   })
 
   test('應該正確顯示頁面標題', async ({ page }) => {
@@ -68,7 +70,7 @@ test.describe('攝影集頁面響應式設計', () => {
   test('手機版應該正常顯示', async ({ page }) => {
     // 設定為手機視窗
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.goto('/photo')
+    await page.goto('/photo', { waitUntil: 'domcontentloaded' })
 
     // 頁面應該正常載入
     await expect(page.getByRole('heading', { name: '攝影集' })).toBeVisible()
@@ -77,7 +79,7 @@ test.describe('攝影集頁面響應式設計', () => {
   test('桌面版應該正常顯示', async ({ page }) => {
     // 設定為桌面視窗
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/photo')
+    await page.goto('/photo', { waitUntil: 'domcontentloaded' })
 
     // 頁面應該正常載入
     await expect(page.getByRole('heading', { name: '攝影集' })).toBeVisible()

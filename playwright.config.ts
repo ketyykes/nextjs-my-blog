@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test'
  */
 export default defineConfig({
   testDir: './e2e',
+  /* 單一測試逾時：開發伺服器在平行測試高負載下需要較多餘裕 */
+  timeout: 60 * 1000,
   /* 平行執行測試 */
   fullyParallel: true,
   /* 禁止只跑 test.only */

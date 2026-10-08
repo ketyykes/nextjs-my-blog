@@ -105,7 +105,7 @@ test.describe('跨頁面導航測試', () => {
 
   for (const { from, to, linkText } of navigationPaths) {
     test(`從 ${from} 導航到 ${to}`, async ({ page }) => {
-      await page.goto(from)
+      await page.goto(from, { waitUntil: 'domcontentloaded' })
 
       const navLink = page.locator('nav').locator('a', { hasText: linkText }).first()
       await navLink.click()
@@ -136,7 +136,7 @@ test.describe('Navbar 連結完整性檢查', () => {
     const pages = ['/', '/about', '/tech-page', '/tags', '/photo']
 
     for (const path of pages) {
-      await page.goto(path)
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
       // 使用更精確的選擇器：排除分頁器 nav
       const mainNav = page.locator('nav.fixed, header nav').first()
       await expect(mainNav, `Navbar 在 ${path} 頁面不可見`).toBeVisible()
@@ -148,11 +148,10 @@ test.describe('文章卡片連結測試', () => {
   test('文章列表頁的文章卡片連結應該正確', async ({ page }) => {
     await page.goto('/tech-page')
 
-    // 取得所有文章卡片連結
-    const cardLinks = page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
-      .locator('a')
+    // 取得所有文章卡片連結（<a> 包覆 Card 的結構）
+    const cardLinks = page.locator(
+      'a[href^="/tech-page/"]:has([data-slot="card"])'
+    )
 
     const count = await cardLinks.count()
     expect(count).toBeGreaterThan(0)
@@ -166,10 +165,8 @@ test.describe('文章卡片連結測試', () => {
     await page.goto('/tech-page')
 
     const firstCardLink = page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
 
     const href = await firstCardLink.getAttribute('href')
     await firstCardLink.click()

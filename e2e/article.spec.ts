@@ -6,10 +6,8 @@ test.describe('單篇文章頁', () => {
 
     // 點擊第一篇文章
     const firstCardLink = page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
     await expect(firstCardLink).toBeVisible()
 
     const articleTitle = await firstCardLink.locator('h3').textContent()
@@ -23,10 +21,8 @@ test.describe('單篇文章頁', () => {
     // 直接導航到文章列表並點擊第一篇
     await page.goto('/tech-page')
     await page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
       .click()
 
     // 應該有文章標題
@@ -45,10 +41,8 @@ test.describe('單篇文章頁', () => {
   test('文章頁面應該有評論區容器', async ({ page }) => {
     await page.goto('/tech-page')
     await page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
       .click()
 
     // 等待評論區容器載入（Giscus 會在 div.mt-12 內）
@@ -59,10 +53,8 @@ test.describe('單篇文章頁', () => {
   test('文章頁面應該正確渲染程式碼區塊', async ({ page }) => {
     await page.goto('/tech-page')
     await page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
       .click()
 
     // 檢查是否有程式碼區塊（並非所有文章都有）
@@ -90,10 +82,8 @@ test.describe('文章頁面 SEO', () => {
 
     // 取得第一篇文章標題
     const firstCardLink = page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
 
     // 導航到文章頁
     await firstCardLink.click()
@@ -108,10 +98,8 @@ test.describe('文章內容互動', () => {
   test('文章內連結應該可以點擊', async ({ page }) => {
     await page.goto('/tech-page')
     await page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
       .click()
 
     // 找文章內的連結
@@ -129,10 +117,8 @@ test.describe('文章內容互動', () => {
   test('標題應該有可連結的錨點', async ({ page }) => {
     await page.goto('/tech-page')
     await page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
       .click()
 
     // 檢查 h2 或 h3 標題是否有 id 屬性

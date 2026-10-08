@@ -12,7 +12,12 @@ export async function checkPageLoads(
   path: string,
   options?: { timeout?: number }
 ) {
-  const response = await page.goto(path, { timeout: options?.timeout ?? 30000 })
+  // 等待 domcontentloaded 而非 load：
+  // 避免 /photo 這類含大量外部圖片的頁面在平行測試時逾時
+  const response = await page.goto(path, {
+    timeout: options?.timeout ?? 30000,
+    waitUntil: 'domcontentloaded',
+  })
   expect(response?.status()).toBe(200)
   return response
 }

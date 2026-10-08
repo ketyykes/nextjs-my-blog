@@ -33,12 +33,12 @@ test.describe('靜態頁面連結測試', () => {
 })
 
 test.describe('靜態頁面內容驗證', () => {
-  test('首頁應該顯示作品集標籤頁', async ({ page }) => {
+  test('首頁應該顯示導覽卡片區塊', async ({ page }) => {
     await page.goto('/')
 
-    // 應該有作品集相關內容
-    const tabsOrContent = page.locator('[role="tablist"], .grid')
-    await expect(tabsOrContent.first()).toBeVisible()
+    // 首頁改版後以導覽卡片連到各區（作品集已移至 /portfolio）
+    const portfolioLink = page.locator('main a[href="/portfolio"]').first()
+    await expect(portfolioLink).toBeAttached()
   })
 
   test('關於我頁面應該顯示個人介紹', async ({ page }) => {
@@ -66,7 +66,7 @@ test.describe('靜態頁面內容驗證', () => {
   })
 
   test('攝影集頁面應該正確載入', async ({ page }) => {
-    await page.goto('/photo')
+    await page.goto('/photo', { waitUntil: 'domcontentloaded' })
 
     // 應該有頁面內容 (可能是 h1 或其他主要元素)
     const content = page.locator('main, .container, article').first()
@@ -79,7 +79,7 @@ test.describe('靜態頁面 HTTP 狀態碼批次檢查', () => {
     const results: { path: string; status: number | null }[] = []
 
     for (const { path } of staticPages) {
-      const response = await page.goto(path)
+      const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
       results.push({ path, status: response?.status() ?? null })
     }
 

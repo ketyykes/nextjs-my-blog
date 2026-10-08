@@ -40,8 +40,8 @@ test.describe('分頁頁面內容驗證', () => {
       const path = pageNum === 1 ? '/tech-page' : `/tech-page/${pageNum}`
       await page.goto(path)
 
-      // 應該有文章卡片
-      const cards = page.locator('[class*="card"]').filter({ has: page.locator('a') })
+      // 應該有文章卡片（<a> 包覆 Card 的結構）
+      const cards = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       const count = await cards.count()
 
       // 最後一頁可能少於 10 篇

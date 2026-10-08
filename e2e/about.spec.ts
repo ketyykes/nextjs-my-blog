@@ -20,14 +20,14 @@ test.describe('關於我頁面', () => {
     // 等待圖片存在
     await expect(avatar).toBeAttached({ timeout: 30000 })
 
-    // 檢查頭像來源
+    // 檢查頭像來源（本地圖片）
     const src = await avatar.getAttribute('src')
-    expect(src).toContain('cloudinary')
+    expect(src).toContain('avatar-about')
   })
 
   test('應該顯示自我介紹內容', async ({ page }) => {
-    // 檢查是否有介紹文字（使用更精確的選擇器）
-    const intro = page.locator('.max-w-2xl p.leading-relaxed')
+    // 檢查是否有介紹文字
+    const intro = page.locator('p.leading-relaxed').first()
     await expect(intro).toBeVisible()
 
     // 檢查文字內容

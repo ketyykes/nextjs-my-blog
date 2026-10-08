@@ -22,6 +22,63 @@ test.describe('首頁', () => {
     }
   })
 
+  test('應該顯示 Hero 標題', async ({ page }) => {
+    // Hero 區塊的主標題（h1）
+    const heroTitle = page.getByRole('heading', { name: '水土曜來了' })
+    await expect(heroTitle).toBeVisible()
+  })
+
+  test('應該顯示四張導覽卡片連結', async ({ page }) => {
+    // 導覽卡片在首屏下方，framer-motion 進場動畫前先確認連結存在
+    const navCardLinks = ['/tech-page', '/portfolio', '/photo', '/about']
+    for (const href of navCardLinks) {
+      const link = page.locator(`main a[href="${href}"]`).first()
+      await expect(link).toBeAttached()
+    }
+  })
+
+  test('應該顯示精選文章連結', async ({ page }) => {
+    // 精選文章區塊應該有文章連結
+    const articleLinks = page.locator('main a[href^="/tech-page/"]')
+    const count = await articleLinks.count()
+    expect(count).toBeGreaterThan(0)
+  })
+
+  test('應該能從 Logo 導航回首頁', async ({ page }) => {
+    // 先導航到其他頁面
+    await page.goto('/about')
+    await expect(page).toHaveURL('/about')
+
+    // 點擊 Logo 回首頁
+    await page.locator('nav a').filter({ hasText: '水土曜來了' }).first().click()
+    await expect(page).toHaveURL('/')
+  })
+
+  test('應該顯示頁尾', async ({ page }) => {
+    const footer = page.locator('footer')
+    await expect(footer).toBeVisible()
+  })
+
+  test('主題切換應該正常運作', async ({ page }) => {
+    // 找到主題切換按鈕（使用 sr-only 文字來定位）
+    const themeButton = page.getByRole('button', { name: '切換主題' })
+    await expect(themeButton).toBeVisible()
+
+    // 點擊打開下拉選單
+    await themeButton.click()
+
+    // 應該顯示主題選項（中文）
+    await expect(page.getByRole('menuitem', { name: '淺色' })).toBeVisible()
+    await expect(page.getByRole('menuitem', { name: '深色' })).toBeVisible()
+    await expect(page.getByRole('menuitem', { name: '系統' })).toBeVisible()
+  })
+})
+
+test.describe('作品集頁面', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/portfolio')
+  })
+
   test('應該顯示作品集分頁標籤', async ({ page }) => {
     // 檢查分頁標籤
     await expect(page.getByRole('tab', { name: 'Front-end' })).toBeVisible()
@@ -49,39 +106,9 @@ test.describe('首頁', () => {
     )
   })
 
-  test('應該能從 Logo 導航回首頁', async ({ page }) => {
-    // 先導航到其他頁面
-    await page.goto('/about')
-    await expect(page).toHaveURL('/about')
-
-    // 點擊 Logo 回首頁
-    await page.locator('nav a').filter({ hasText: '水土曜來了' }).first().click()
-    await expect(page).toHaveURL('/')
-  })
-
-  test('作品集卡片應該有正確的連結', async ({ page }) => {
-    // 檢查是否有作品卡片存在
-    const cards = page.locator('[class*="card"]')
+  test('作品集應該顯示作品卡片', async ({ page }) => {
+    const cards = page.locator('[data-slot="card"]')
     const cardCount = await cards.count()
     expect(cardCount).toBeGreaterThan(0)
-  })
-
-  test('應該顯示頁尾', async ({ page }) => {
-    const footer = page.locator('footer')
-    await expect(footer).toBeVisible()
-  })
-
-  test('主題切換應該正常運作', async ({ page }) => {
-    // 找到主題切換按鈕（使用 sr-only 文字來定位）
-    const themeButton = page.getByRole('button', { name: '切換主題' })
-    await expect(themeButton).toBeVisible()
-
-    // 點擊打開下拉選單
-    await themeButton.click()
-
-    // 應該顯示主題選項（中文）
-    await expect(page.getByRole('menuitem', { name: '淺色' })).toBeVisible()
-    await expect(page.getByRole('menuitem', { name: '深色' })).toBeVisible()
-    await expect(page.getByRole('menuitem', { name: '系統' })).toBeVisible()
   })
 })

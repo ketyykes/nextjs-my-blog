@@ -15,8 +15,8 @@ test.describe('技術文章列表頁', () => {
   })
 
   test('應該顯示文章卡片列表', async ({ page }) => {
-    // 等待文章卡片載入（Card 元件）
-    const articleCards = page.locator('[class*="card"]').filter({ has: page.locator('a') })
+    // 文章卡片為 <a> 包覆 Card 元件的結構
+    const articleCards = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])')
     await expect(articleCards.first()).toBeVisible()
 
     // 確認有文章顯示
@@ -26,7 +26,9 @@ test.describe('技術文章列表頁', () => {
   })
 
   test('文章卡片應該包含標題和日期', async ({ page }) => {
-    const firstCard = page.locator('[class*="card"]').filter({ has: page.locator('a') }).first()
+    const firstCard = page
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
+      .first()
     await expect(firstCard).toBeVisible()
 
     // 卡片應該包含標題文字
@@ -36,10 +38,8 @@ test.describe('技術文章列表頁', () => {
 
   test('點擊文章卡片應該導航到文章頁', async ({ page }) => {
     const firstCardLink = page
-      .locator('[class*="card"]')
-      .filter({ has: page.locator('a') })
+      .locator('a[href^="/tech-page/"]:has([data-slot="card"])')
       .first()
-      .locator('a')
     await expect(firstCardLink).toBeVisible()
 
     // 獲取連結的 href
@@ -49,8 +49,8 @@ test.describe('技術文章列表頁', () => {
     // 點擊卡片
     await firstCardLink.click()
 
-    // 確認導航
-    await expect(page).toHaveURL(/\/tech-page\/[^0-9]/)
+    // 確認導航（文章 slug 為日期格式 YYYY-MM-DD-HHmm）
+    await expect(page).toHaveURL(/\/tech-page\/\d{4}-\d{2}-\d{2}-\d{4}/)
   })
 
   test('應該顯示分頁元件', async ({ page }) => {
@@ -83,7 +83,7 @@ test.describe('技術文章分頁', () => {
     await expect(page.getByRole('heading', { name: '技術文章' })).toBeVisible()
 
     // 應該有文章
-    const articleCards = page.locator('[class*="card"]').filter({ has: page.locator('a') })
+    const articleCards = page.locator('a[href^="/tech-page/"]:has([data-slot="card"])')
     const count = await articleCards.count()
     expect(count).toBeGreaterThan(0)
   })
