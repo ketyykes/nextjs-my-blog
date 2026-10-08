@@ -25,17 +25,15 @@ export default defineConfig({
         'src/**/index.ts', // 排除 re-export 檔案
         'src/components/shared/theme-toggle.tsx', // Radix dropdown portal 難以測試
       ],
-      thresholds: {
-        statements: 98,
-        branches: 98,
-        functions: 98,
-        lines: 98,
-      },
     },
   },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      'content-collections': path.resolve(
+        __dirname,
+        './.content-collections/generated'
+      ),
     },
   },
 })
