@@ -120,6 +120,9 @@ test.describe('標籤文章列表頁面測試', () => {
     await page.goto('/tags')
     await page.locator('.flex.flex-wrap a[href^="/tags/"]').first().click()
 
+    // 等待客戶端導航完成；開發伺服器首次編譯標籤頁可能超過預設的 5 秒
+    await expect(page).toHaveURL(/\/tags\/[^/]+$/, { timeout: 15000 })
+
     // 應該顯示文章數量
     const countText = page.locator('.text-muted-foreground').filter({ hasText: /篇/ })
     await expect(countText).toBeVisible()
@@ -129,11 +132,12 @@ test.describe('標籤文章列表頁面測試', () => {
     await page.goto('/tags')
     await page.locator('.flex.flex-wrap a[href^="/tags/"]').first().click()
 
-    // 等待頁面載入
-    await page.waitForLoadState('networkidle')
+    // 等待客戶端導航完成（networkidle 可能在換頁前就已成立）
+    await expect(page).toHaveURL(/\/tags\/[^/]+$/, { timeout: 15000 })
 
     // 應該有文章連結
     const articleLinks = page.locator('a[href^="/tech-page/"]')
+    await expect(articleLinks.first()).toBeVisible()
     const count = await articleLinks.count()
     expect(count).toBeGreaterThan(0)
   })

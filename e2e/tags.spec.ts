@@ -33,8 +33,8 @@ test.describe('標籤總覽頁', () => {
     const firstTag = page.locator('.flex.flex-wrap a').first()
     await firstTag.click()
 
-    // URL 應該變為 /tags/標籤名稱
-    await expect(page).toHaveURL(/\/tags\//)
+    // URL 應該變為 /tags/標籤名稱（開發伺服器首次編譯標籤頁可能超過預設的 5 秒）
+    await expect(page).toHaveURL(/\/tags\//, { timeout: 15000 })
   })
 })
 

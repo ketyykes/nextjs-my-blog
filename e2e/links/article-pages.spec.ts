@@ -242,9 +242,7 @@ test.describe('文章頁面 SEO 驗證', () => {
     await firstLink.click()
     await expect(page).toHaveURL(/\/tech-page\/\d{4}-/)
 
-    // 頁面 title 應該包含文章標題
-    const pageTitle = await page.title()
-    expect(pageTitle.length).toBeGreaterThan(0)
-    expect(pageTitle).toContain(cardTitle?.trim() ?? '')
+    // 頁面 title 應該包含文章標題（URL 先變、title 稍後才更新，因此輪詢等待）
+    await expect.poll(() => page.title()).toContain(cardTitle?.trim() ?? '')
   })
 })
