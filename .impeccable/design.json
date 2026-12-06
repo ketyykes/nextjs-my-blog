@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T17:40:43.332Z",
+  "title": "Design System: 水土曜來了",
+  "extensions": {
+    "colorMeta": {
+      "xuan": {
+        "role": "neutral",
+        "displayName": "玄 Xuan Deep Navy",
+        "canonical": "oklch(0.129 0.042 264.695)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 264.7)",
+          "oklch(0.27 0.020 264.7)",
+          "oklch(0.39 0.035 264.7)",
+          "oklch(0.51 0.042 264.7)",
+          "oklch(0.63 0.042 264.7)",
+          "oklch(0.75 0.030 264.7)",
+          "oklch(0.86 0.017 264.7)",
+          "oklch(0.95 0.006 264.7)"
+        ]
+      },
+      "xuan-card": {
+        "role": "neutral",
+        "displayName": "玄卡 Xuan Card",
+        "canonical": "oklch(0.18 0.04 264)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 264)",
+          "oklch(0.27 0.019 264)",
+          "oklch(0.39 0.033 264)",
+          "oklch(0.51 0.040 264)",
+          "oklch(0.63 0.040 264)",
+          "oklch(0.75 0.029 264)",
+          "oklch(0.86 0.016 264)",
+          "oklch(0.95 0.006 264)"
+        ]
+      },
+      "xuan-slate": {
+        "role": "neutral",
+        "displayName": "玄灰 Xuan Slate",
+        "canonical": "oklch(0.25 0.04 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 262)",
+          "oklch(0.27 0.019 262)",
+          "oklch(0.39 0.033 262)",
+          "oklch(0.51 0.040 262)",
+          "oklch(0.63 0.040 262)",
+          "oklch(0.75 0.029 262)",
+          "oklch(0.86 0.016 262)",
+          "oklch(0.95 0.006 262)"
+        ]
+      },
+      "xuan-ink-button": {
+        "role": "neutral",
+        "displayName": "玄墨 Xuan Ink",
+        "canonical": "oklch(0.2 0.045 264)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 264)",
+          "oklch(0.27 0.022 264)",
+          "oklch(0.39 0.037 264)",
+          "oklch(0.51 0.045 264)",
+          "oklch(0.63 0.045 264)",
+          "oklch(0.75 0.032 264)",
+          "oklch(0.86 0.018 264)",
+          "oklch(0.95 0.006 264)"
+        ]
+      },
+      "code-xuan": {
+        "role": "neutral",
+        "displayName": "程式碼玄 Code Xuan",
+        "canonical": "oklch(0.175 0.042 264)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 264)",
+          "oklch(0.27 0.020 264)",
+          "oklch(0.39 0.035 264)",
+          "oklch(0.51 0.042 264)",
+          "oklch(0.63 0.042 264)",
+          "oklch(0.75 0.030 264)",
+          "oklch(0.86 0.017 264)",
+          "oklch(0.95 0.006 264)"
+        ]
+      },
+      "night-white": {
+        "role": "neutral",
+        "displayName": "夜白 Night White",
+        "canonical": "oklch(0.95 0.008 160)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 160)",
+          "oklch(0.27 0.004 160)",
+          "oklch(0.39 0.007 160)",
+          "oklch(0.51 0.008 160)",
+          "oklch(0.63 0.008 160)",
+          "oklch(0.75 0.006 160)",
+          "oklch(0.86 0.003 160)",
+          "oklch(0.95 0.001 160)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "夜線 Night Rule",
+        "canonical": "oklch(0.95 0.008 160 / 12%)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 160)",
+          "oklch(0.27 0.004 160)",
+          "oklch(0.39 0.007 160)",
+          "oklch(0.51 0.008 160)",
+          "oklch(0.63 0.008 160)",
+          "oklch(0.75 0.006 160)",
+          "oklch(0.86 0.003 160)",
+          "oklch(0.95 0.001 160)"
+        ]
+      },
+      "night-mist": {
+        "role": "neutral",
+        "displayName": "夜霧 Night Mist",
+        "canonical": "oklch(0.74 0.02 200)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 200)",
+          "oklch(0.27 0.010 200)",
+          "oklch(0.39 0.017 200)",
+          "oklch(0.51 0.020 200)",
+          "oklch(0.63 0.020 200)",
+          "oklch(0.75 0.014 200)",
+          "oklch(0.86 0.008 200)",
+          "oklch(0.95 0.003 200)"
+        ]
+      },
+      "celadon-ground": {
+        "role": "neutral",
+        "displayName": "青瓷底 Celadon Ground",
+        "canonical": "oklch(0.962 0.02 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 165)",
+          "oklch(0.27 0.015 165)",
+          "oklch(0.39 0.025 165)",
+          "oklch(0.51 0.030 165)",
+          "oklch(0.63 0.030 165)",
+          "oklch(0.75 0.021 165)",
+          "oklch(0.86 0.012 165)",
+          "oklch(0.95 0.004 165)"
+        ]
+      },
+      "celadon-card": {
+        "role": "neutral",
+        "displayName": "青瓷卡 Celadon Card",
+        "canonical": "oklch(0.985 0.01 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 165)",
+          "oklch(0.27 0.015 165)",
+          "oklch(0.39 0.025 165)",
+          "oklch(0.51 0.030 165)",
+          "oklch(0.63 0.030 165)",
+          "oklch(0.75 0.021 165)",
+          "oklch(0.86 0.012 165)",
+          "oklch(0.95 0.004 165)"
+        ]
+      },
+      "celadon-muted": {
+        "role": "neutral",
+        "displayName": "青瓷灰 Celadon Muted",
+        "canonical": "oklch(0.93 0.025 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 165)",
+          "oklch(0.27 0.015 165)",
+          "oklch(0.39 0.025 165)",
+          "oklch(0.51 0.030 165)",
+          "oklch(0.63 0.030 165)",
+          "oklch(0.75 0.021 165)",
+          "oklch(0.86 0.012 165)",
+          "oklch(0.95 0.004 165)"
+        ]
+      },
+      "celadon-rule": {
+        "role": "neutral",
+        "displayName": "青瓷線 Celadon Rule",
+        "canonical": "oklch(0.86 0.03 170)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 170)",
+          "oklch(0.27 0.015 170)",
+          "oklch(0.39 0.025 170)",
+          "oklch(0.51 0.030 170)",
+          "oklch(0.63 0.030 170)",
+          "oklch(0.75 0.021 170)",
+          "oklch(0.86 0.012 170)",
+          "oklch(0.95 0.004 170)"
+        ]
+      },
+      "celadon-mist": {
+        "role": "neutral",
+        "displayName": "青瓷霧 Celadon Mist",
+        "canonical": "oklch(0.44 0.03 220)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 220)",
+          "oklch(0.27 0.015 220)",
+          "oklch(0.39 0.025 220)",
+          "oklch(0.51 0.030 220)",
+          "oklch(0.63 0.030 220)",
+          "oklch(0.75 0.021 220)",
+          "oklch(0.86 0.012 220)",
+          "oklch(0.95 0.004 220)"
+        ]
+      },
+      "zhu": {
+        "role": "primary",
+        "displayName": "赤 Cool Vermilion Red（淺色）",
+        "canonical": "oklch(0.52 0.21 20)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 20)",
+          "oklch(0.27 0.102 20)",
+          "oklch(0.39 0.174 20)",
+          "oklch(0.51 0.210 20)",
+          "oklch(0.63 0.210 20)",
+          "oklch(0.75 0.150 20)",
+          "oklch(0.86 0.084 20)",
+          "oklch(0.95 0.030 20)"
+        ]
+      },
+      "zhu-night": {
+        "role": "primary",
+        "displayName": "赤 Cool Vermilion Red（深色）",
+        "canonical": "oklch(0.66 0.2 18)",
+        "tonalRamp": [
+          "oklch(0.15 0.029 18)",
+          "oklch(0.27 0.097 18)",
+          "oklch(0.39 0.166 18)",
+          "oklch(0.51 0.200 18)",
+          "oklch(0.63 0.200 18)",
+          "oklch(0.75 0.143 18)",
+          "oklch(0.86 0.080 18)",
+          "oklch(0.95 0.029 18)"
+        ]
+      },
+      "zhu-faded": {
+        "role": "primary",
+        "displayName": "褪赤 Faded Vermilion（淺色）",
+        "canonical": "oklch(0.78 0.07 20)",
+        "tonalRamp": [
+          "oklch(0.15 0.010 20)",
+          "oklch(0.27 0.034 20)",
+          "oklch(0.39 0.058 20)",
+          "oklch(0.51 0.070 20)",
+          "oklch(0.63 0.070 20)",
+          "oklch(0.75 0.050 20)",
+          "oklch(0.86 0.028 20)",
+          "oklch(0.95 0.010 20)"
+        ]
+      },
+      "zhu-faded-night": {
+        "role": "primary",
+        "displayName": "褪赤 Faded Vermilion（深色）",
+        "canonical": "oklch(0.45 0.09 18)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 18)",
+          "oklch(0.27 0.044 18)",
+          "oklch(0.39 0.075 18)",
+          "oklch(0.51 0.090 18)",
+          "oklch(0.63 0.090 18)",
+          "oklch(0.75 0.064 18)",
+          "oklch(0.86 0.036 18)",
+          "oklch(0.95 0.013 18)"
+        ]
+      },
+      "huang": {
+        "role": "secondary",
+        "displayName": "黃 Ochre（淺色）",
+        "canonical": "oklch(0.46 0.1 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 70)",
+          "oklch(0.27 0.049 70)",
+          "oklch(0.39 0.083 70)",
+          "oklch(0.51 0.100 70)",
+          "oklch(0.63 0.100 70)",
+          "oklch(0.75 0.071 70)",
+          "oklch(0.86 0.040 70)",
+          "oklch(0.95 0.014 70)"
+        ]
+      },
+      "huang-night": {
+        "role": "secondary",
+        "displayName": "黃 Ochre（深色）",
+        "canonical": "oklch(0.78 0.12 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 75)",
+          "oklch(0.27 0.058 75)",
+          "oklch(0.39 0.099 75)",
+          "oklch(0.51 0.120 75)",
+          "oklch(0.63 0.120 75)",
+          "oklch(0.75 0.086 75)",
+          "oklch(0.86 0.048 75)",
+          "oklch(0.95 0.017 75)"
+        ]
+      },
+      "qing": {
+        "role": "tertiary",
+        "displayName": "青 Teal（淺色）",
+        "canonical": "oklch(0.5 0.08 190)",
+        "tonalRamp": [
+          "oklch(0.15 0.011 190)",
+          "oklch(0.27 0.039 190)",
+          "oklch(0.39 0.066 190)",
+          "oklch(0.51 0.080 190)",
+          "oklch(0.63 0.080 190)",
+          "oklch(0.75 0.057 190)",
+          "oklch(0.86 0.032 190)",
+          "oklch(0.95 0.011 190)"
+        ]
+      },
+      "qing-night": {
+        "role": "tertiary",
+        "displayName": "青 Teal（深色）",
+        "canonical": "oklch(0.72 0.09 190)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 190)",
+          "oklch(0.27 0.044 190)",
+          "oklch(0.39 0.075 190)",
+          "oklch(0.51 0.090 190)",
+          "oklch(0.63 0.090 190)",
+          "oklch(0.75 0.064 190)",
+          "oklch(0.86 0.036 190)",
+          "oklch(0.95 0.013 190)"
+        ]
+      },
+      "nebula-halpha-night": {
+        "role": "tertiary",
+        "displayName": "Hα 暖橘星雲（深色）",
+        "canonical": "oklch(0.62 0.14 45 / 0.17)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 45)",
+          "oklch(0.27 0.068 45)",
+          "oklch(0.39 0.116 45)",
+          "oklch(0.51 0.140 45)",
+          "oklch(0.63 0.140 45)",
+          "oklch(0.75 0.100 45)",
+          "oklch(0.86 0.056 45)",
+          "oklch(0.95 0.020 45)"
+        ]
+      },
+      "nebula-oiii-night": {
+        "role": "tertiary",
+        "displayName": "OIII 青綠星雲（深色）",
+        "canonical": "oklch(0.7 0.09 190 / 0.14)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 190)",
+          "oklch(0.27 0.044 190)",
+          "oklch(0.39 0.075 190)",
+          "oklch(0.51 0.090 190)",
+          "oklch(0.63 0.090 190)",
+          "oklch(0.75 0.064 190)",
+          "oklch(0.86 0.036 190)",
+          "oklch(0.95 0.013 190)"
+        ]
+      },
+      "nebula-blush-day": {
+        "role": "tertiary",
+        "displayName": "赤粉星雲（淺色）",
+        "canonical": "oklch(0.88 0.045 12 / 0.18)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 12)",
+          "oklch(0.27 0.022 12)",
+          "oklch(0.39 0.037 12)",
+          "oklch(0.51 0.045 12)",
+          "oklch(0.63 0.045 12)",
+          "oklch(0.75 0.032 12)",
+          "oklch(0.86 0.018 12)",
+          "oklch(0.95 0.006 12)"
+        ]
+      },
+      "nebula-oiii-day": {
+        "role": "tertiary",
+        "displayName": "OIII 青星雲（淺色）",
+        "canonical": "oklch(0.86 0.05 190 / 0.34)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 190)",
+          "oklch(0.27 0.024 190)",
+          "oklch(0.39 0.041 190)",
+          "oklch(0.51 0.050 190)",
+          "oklch(0.63 0.050 190)",
+          "oklch(0.75 0.036 190)",
+          "oklch(0.86 0.020 190)",
+          "oklch(0.95 0.007 190)"
+        ]
+      },
+      "mermaid-celadon": {
+        "role": "neutral",
+        "displayName": "Mermaid 青瓷圖版",
+        "canonical": "#e7f7ef",
+        "tonalRamp": [
+          "oklch(0.15 0.004 160)",
+          "oklch(0.27 0.015 160)",
+          "oklch(0.39 0.025 160)",
+          "oklch(0.51 0.030 160)",
+          "oklch(0.63 0.030 160)",
+          "oklch(0.75 0.021 160)",
+          "oklch(0.86 0.012 160)",
+          "oklch(0.95 0.004 160)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display（宋體站名）",
+        "purpose": "只用在首頁主視覺的站名「水土曜來了」。"
+      },
+      "headline": {
+        "displayName": "Headline（宋體頁名）",
+        "purpose": "單篇文章 H1 與各頁頁首 H1。"
+      },
+      "title": {
+        "displayName": "Title（宋體區塊標題）",
+        "purpose": "首頁 SectionHeading 與文章內文段落標題。"
+      },
+      "body": {
+        "displayName": "Body（Geist）",
+        "purpose": "文章內文、說明、導覽；閱讀欄約 768px。"
+      },
+      "label": {
+        "displayName": "Label（Cinzel 拉丁學名）",
+        "purpose": "黃色全大寫拉丁學名，永遠排在中文標題下方。"
+      },
+      "mono": {
+        "displayName": "Mono（Geist Mono）",
+        "purpose": "日期、標籤、分頁數字、程式碼。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "portfolio-lift",
+        "value": "0 16px 40px -20px oklch(0 0 0 / 0.45)",
+        "purpose": "只在作品集卡片懸停時，搭配上移 4px；向下偏移的落影，不是外光暈。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "framer-motion 進場（SectionHeading、首頁主視覺）。"
+      },
+      {
+        "name": "draw",
+        "value": "draw 1.2s ease-in-out both",
+        "purpose": "天體符號與品牌標的筆劃描繪（pathLength=1）。"
+      },
+      {
+        "name": "orbit",
+        "value": "orbit 40s linear infinite",
+        "purpose": "頁首虛線軌道環。"
+      },
+      {
+        "name": "orbit-fast",
+        "value": "orbit 14s linear infinite",
+        "purpose": "頁首繞行的黃色小星。"
+      },
+      {
+        "name": "orbit-slow",
+        "value": "orbit 240s linear infinite",
+        "purpose": "首頁古星圖格線緩慢旋轉。"
+      },
+      {
+        "name": "twinkle",
+        "value": "twinkle 3.2s ease-in-out infinite",
+        "purpose": "背景約 1/8 星點閃爍（只動透明度與縮放）。"
+      },
+      {
+        "name": "hover-standard",
+        "value": "300–700ms ease-out",
+        "purpose": "連結 300ms、框色 500ms、文章列光帶 700ms。所有動畫遵守 prefers-reduced-motion。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "固定頂端導覽；目前項下方一枚赤色實心方印，懸停由中央展開赤色底線。",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\">水土曜來了</a><div class=\"ds-nav-links\"><a class=\"ds-nav-link\">首頁</a><a class=\"ds-nav-link\">作品集</a><a class=\"ds-nav-link ds-nav-active\">技術文章<span class=\"ds-nav-seal\"><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><rect x=\"0.75\" y=\"0.75\" width=\"10.5\" height=\"10.5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"3.5\" y=\"3.5\" width=\"5\" height=\"5\" fill=\"currentColor\"/></svg></span></a><a class=\"ds-nav-link\">標籤</a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;border-bottom:1px solid var(--border, oklch(0.95 0.008 160 / 12%));background:color-mix(in oklch, var(--background, oklch(0.129 0.042 264.695)) 60%, transparent);backdrop-filter:blur(12px)} .ds-nav-brand{font-family:\"Noto Serif TC\",\"Songti TC\",serif;font-weight:700;font-size:20px;letter-spacing:.025em;color:var(--primary, oklch(0.95 0.008 160))} .ds-nav-links{display:flex;gap:24px} .ds-nav-link{position:relative;font-family:Geist,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.025em;color:var(--muted-foreground, oklch(0.74 0.02 200));text-decoration:none;cursor:pointer;transition:color .2s} .ds-nav-link::after{content:\"\";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 70%, transparent);transform:scaleX(0);transition:transform .3s} .ds-nav-link:hover{color:var(--primary, oklch(0.95 0.008 160))} .ds-nav-link:hover::after{transform:scaleX(1)} .ds-nav-link:focus-visible{outline:3px solid color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent);outline-offset:2px} .ds-nav-active{color:var(--primary, oklch(0.95 0.008 160))} .ds-nav-seal{position:absolute;left:calc(50% - 4px);bottom:-14px;width:8px;height:8px;color:var(--zhu, oklch(0.66 0.2 18));display:block} .ds-nav-seal svg{width:8px;height:8px;display:block}"
+    },
+    {
+      "name": "Seal Divider（朱絲欄方印）",
+      "kind": "custom",
+      "refersTo": "zhu",
+      "description": "標題與學名下方的落款：朱絲欄雙細線夾一枚赤色方印。",
+      "html": "<div class=\"ds-seal-divider\"><span class=\"ds-seal-rule\"></span><span class=\"ds-seal\"><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><rect x=\"0.75\" y=\"0.75\" width=\"10.5\" height=\"10.5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"3.5\" y=\"3.5\" width=\"5\" height=\"5\" fill=\"currentColor\"/></svg></span><span class=\"ds-seal-rule\"></span></div>",
+      "css": ".ds-seal-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--zhu, oklch(0.66 0.2 18))} .ds-seal-rule{display:block;width:48px;height:5px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;opacity:.6} .ds-seal svg{width:12px;height:12px;display:block}"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "宋體標題，下方黃色 Cinzel 拉丁學名，再接朱絲欄方印。",
+      "html": "<div class=\"ds-heading\"><h2 class=\"ds-heading-title\">技術文章</h2><p class=\"ds-heading-latin\">MERCURIUS</p><div class=\"ds-heading-seal\"><span class=\"ds-heading-rule\"></span><svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><rect x=\"0.75\" y=\"0.75\" width=\"10.5\" height=\"10.5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"3.5\" y=\"3.5\" width=\"5\" height=\"5\" fill=\"currentColor\"/></svg><span class=\"ds-heading-rule\"></span></div></div>",
+      "css": ".ds-heading{display:flex;flex-direction:column;align-items:center;text-align:center} .ds-heading-title{margin:0;font-family:\"Noto Serif TC\",\"Songti TC\",serif;font-weight:700;font-size:30px;line-height:36px;letter-spacing:.025em;color:var(--foreground, oklch(0.95 0.008 160))} .ds-heading-latin{margin:12px 0 0;font-family:Cinzel,\"Noto Serif TC\",serif;font-size:12px;letter-spacing:.5em;color:var(--huang, oklch(0.78 0.12 75))} .ds-heading-seal{display:flex;align-items:center;gap:12px;margin-top:20px;color:var(--zhu, oklch(0.66 0.2 18))} .ds-heading-seal svg{width:12px;height:12px} .ds-heading-rule{display:block;width:48px;height:5px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;opacity:.6}"
+    },
+    {
+      "name": "Article Row",
+      "kind": "card",
+      "refersTo": "article-row",
+      "description": "文章列表的一列：曜日天體圓、標題、日期；懸停全轉赤並展開淡赤光帶。",
+      "html": "<a class=\"ds-row\" tabindex=\"0\"><span class=\"ds-row-band\"></span><span class=\"ds-row-day\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"13\" r=\"5\"/><path d=\"M8 4a4 4 0 0 0 8 0M12 18v4M9.5 20h5\"/></svg></span><span class=\"ds-row-body\"><span class=\"ds-row-title\">深入理解 async await</span><time class=\"ds-row-date\">2022-08-10 Wed</time></span></a>",
+      "css": ".ds-row{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;overflow:hidden;padding:16px 24px;border-radius:14px;border:1px solid color-mix(in oklch, var(--border, oklch(0.95 0.008 160 / 12%)) 70%, transparent);background:color-mix(in oklch, var(--card, oklch(0.18 0.04 264)) 70%, transparent);color:var(--foreground, oklch(0.95 0.008 160));text-decoration:none;cursor:pointer;transition:border-color .5s} .ds-row-band{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg, color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 10%, transparent), color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 4%, transparent), transparent);transition:transform .7s ease-out;pointer-events:none} .ds-row-day{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;border:1px solid color-mix(in oklch, var(--huang, oklch(0.78 0.12 75)) 30%, transparent);color:var(--huang, oklch(0.78 0.12 75));transition:border-color .5s} .ds-row-body{position:relative;display:flex;flex-direction:column;min-width:0} .ds-row-title{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:18px;transition:color .5s, translate .5s} .ds-row-date{margin-top:4px;font-family:\"Geist Mono\",ui-monospace,monospace;font-size:12px;letter-spacing:.05em;color:var(--muted-foreground, oklch(0.74 0.02 200))} .ds-row:hover,.ds-row:focus-visible{border-color:color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 60%, transparent)} .ds-row:hover .ds-row-band,.ds-row:focus-visible .ds-row-band{transform:scaleX(1)} .ds-row:hover .ds-row-day{border-color:var(--zhu, oklch(0.66 0.2 18))} .ds-row:hover .ds-row-title{color:var(--zhu, oklch(0.66 0.2 18));translate:4px 0} .ds-row:focus-visible{outline:3px solid color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent)}"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "tag-chip",
+      "description": "黃色細框 pill 標籤；懸停框與字轉赤。",
+      "html": "<a class=\"ds-tag\" tabindex=\"0\">#Javascript</a>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;border:1px solid color-mix(in oklch, var(--huang, oklch(0.78 0.12 75)) 30%, transparent);font-family:\"Geist Mono\",ui-monospace,monospace;font-size:12px;color:var(--muted-foreground, oklch(0.74 0.02 200));text-decoration:none;cursor:pointer;transition:color .3s, border-color .3s, background-color .3s} .ds-tag:hover{border-color:var(--zhu, oklch(0.66 0.2 18));color:var(--zhu, oklch(0.66 0.2 18));background:color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 10%, transparent)} .ds-tag:focus-visible{outline:3px solid color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent);outline-offset:2px}"
+    },
+    {
+      "name": "Pagination",
+      "kind": "nav",
+      "refersTo": "pagination-active",
+      "description": "Geist Mono 分頁；目前頁赤框赤底赤字。",
+      "html": "<div class=\"ds-pager\"><a class=\"ds-page\">1</a><a class=\"ds-page ds-page-active\">2</a><a class=\"ds-page\">3</a></div>",
+      "css": ".ds-pager{display:flex;gap:4px;font-family:\"Geist Mono\",ui-monospace,monospace} .ds-page{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid transparent;color:var(--foreground, oklch(0.95 0.008 160));font-size:14px;cursor:pointer;transition:color .2s} .ds-page:hover{color:var(--zhu, oklch(0.66 0.2 18))} .ds-page-active{border-color:color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 60%, transparent);background:color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 10%, transparent);color:var(--zhu, oklch(0.66 0.2 18))} .ds-page:focus-visible{outline:3px solid color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline-hover",
+      "description": "作品集外連按鈕：黃框透明底，懸停填滿赤。",
+      "html": "<button class=\"ds-btn-outline\">前往網站</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:8px;border:1px solid color-mix(in oklch, var(--huang, oklch(0.78 0.12 75)) 40%, transparent);background:transparent;color:var(--foreground, oklch(0.95 0.008 160));font-family:Geist,system-ui,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .3s, border-color .3s, color .3s} .ds-btn-outline:hover{background:var(--zhu, oklch(0.66 0.2 18));border-color:var(--zhu, oklch(0.66 0.2 18));color:var(--primary-foreground, oklch(0.18 0.04 264))} .ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent)}"
+    },
+    {
+      "name": "Prose Link",
+      "kind": "custom",
+      "refersTo": "zhu",
+      "description": "內文連結：墨色字、赤色底線；懸停字轉赤；讀過的底線褪赤。",
+      "html": "<p class=\"ds-prose\">參考 <a class=\"ds-link\" href=\"#a\">MDN async function</a> 與 <a class=\"ds-link ds-link-visited\" href=\"#b\">已讀過的連結</a>。</p>",
+      "css": ".ds-prose{font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:1.75;color:color-mix(in oklch, var(--foreground, oklch(0.95 0.008 160)) 86%, var(--background, oklch(0.129 0.042 264.695)))} .ds-link{color:var(--foreground, oklch(0.95 0.008 160));text-decoration:underline;text-decoration-color:var(--zhu, oklch(0.66 0.2 18));text-underline-offset:4px;transition:color .3s ease-out} .ds-link:hover{color:var(--zhu, oklch(0.66 0.2 18))} .ds-link-visited{text-decoration-color:var(--zhu-faded, oklch(0.45 0.09 18))} .ds-link:focus-visible{outline:3px solid color-mix(in oklch, var(--zhu, oklch(0.66 0.2 18)) 50%, transparent);outline-offset:2px}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "兩種模式都是玄色底，one-dark-pro 語法色，含行號。",
+      "html": "<pre class=\"ds-code\"><code><span class=\"ds-code-line\"><span class=\"ds-k\">const</span> data <span class=\"ds-p\">=</span> <span class=\"ds-k\">await</span> <span class=\"ds-f\">fetch</span>(url)</span><span class=\"ds-code-line\"><span class=\"ds-k\">return</span> data.<span class=\"ds-f\">json</span>()</span></code></pre>",
+      "css": ".ds-code{margin:0;padding:16px 0;border-radius:10px;border:1px solid var(--border, oklch(0.95 0.008 160 / 12%));background:var(--code, oklch(0.175 0.042 264));color:oklch(0.92 0.01 160);font-family:\"Geist Mono\",ui-monospace,monospace;font-size:14px;line-height:1.7;counter-reset:line;overflow-x:auto} .ds-code code{display:grid} .ds-code-line{padding:0 16px;border-left:2px solid transparent} .ds-code-line::before{counter-increment:line;content:counter(line);display:inline-block;width:16px;margin-right:16px;text-align:right;color:oklch(0.74 0.02 200)} .ds-k{color:#c678dd} .ds-f{color:#61afef} .ds-p{color:#56b6c2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "五行七曜",
+    "overview": "站名就是配色。水曜屬水、色玄，是夜，所以深色模式是本站的主要身分（`defaultTheme=\"dark\"`，另有「淺色／深色／跟隨系統」三個選項）；土曜屬土、色黃，只負責點綴；白天的底是青瓷淡綠的紙，而不是米色或奶油色；在這兩種底色上校正、標記、指出「你在這裡」的筆，是一支偏冷的正紅（赤）。整個系統刻意拒絕兩種技術部落格的類別預設：「米色底加襯線標題加珊瑚橘」，以及「黑底配紫藍霓虹」。\n\n氛圍層全部退到視窗邊緣。固定在後方的星空背景只在左右兩側放星點與敦煌星圖式的點線星官，中央約 768px 的閱讀欄用遮罩清空，保持素面；左上一團極淡的 Hα 暖色星雲、右下一團 OIII 青綠星雲。標題下方以「朱絲欄」短雙線夾一枚赤色小方印作為落款與分隔。程式碼區塊在兩種模式下都是玄色，語法顏色維持 one-dark-pro。\n\n密度偏低、節奏從容：宋體大標題、Geist 內文、Cinzel 拉丁學名排在中文標題「下方」，像圖鑑裡中文名下的學名。動態以慢速描繪、軌道旋轉與淡入為主，全部遵守 `prefers-reduced-motion`。",
+    "keyCharacteristics": [
+      "深色（玄）是主身分，淺色是青瓷紙，兩者共用同一組角色：玄在深色是底、在淺色是字墨。",
+      "赤是唯一的互動與狀態色；黃是純裝飾；青只在星雲與大氣層。",
+      "方印（SealMark）是系統的簽名：目前位置、分隔線落款、星官裡的赤星。",
+      "星官只在視窗邊緣，閱讀欄永遠素面。",
+      "沒有光暈、沒有漸層文字、沒有方格紙；深度靠色階與透明度，不靠陰影。"
+    ],
+    "rules": [
+      {
+        "name": "The One Brush Rule",
+        "body": "赤是唯一的互動色。任何「可以點」「正在這裡」「已被選取」「正在對焦」的訊號都用赤；其他顏色一律不得表達狀態。",
+        "section": "colors"
+      },
+      {
+        "name": "The Ochre Is Ornament Rule",
+        "body": "黃從不表示狀態，也不當連結色。它只畫天體、軌道、學名與外框；被懸停時，黃框要讓位給赤框。",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "淺色底是青瓷淡綠（色相 165），永遠不是米色、奶油色或羊皮紙；深色底是玄（色相 264），永遠不是純黑或紫。",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Swap Rule",
+        "body": "玄在深色模式是底，在淺色模式是字墨；夜白在深色模式是字，青瓷是淺色模式的紙。新增顏色時先找它在兩個模式各自的角色。",
+        "section": "colors"
+      },
+      {
+        "name": "The Scientific Name Rule",
+        "body": "拉丁文是學名，排在中文標題下方、方印分隔線上方；不得移到標題上方當小標（eyebrow／kicker）。",
+        "section": "typography"
+      },
+      {
+        "name": "The Serif For Names Rule",
+        "body": "宋體只給「名字」：站名、頁名、文章標題、段落標題。說明文字、按鈕、導覽一律用 Geist。",
+        "section": "typography"
+      },
+      {
+        "name": "The No Halo Rule",
+        "body": "不用零偏移的光暈、霓虹或 `drop-shadow` 讓東西發光；星星的亮度來自星點大小與透明度，不是模糊外光。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Edge Sky Rule",
+        "body": "星官、星點只在視窗左右邊緣；閱讀欄永遠是素面的底色。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 用赤（`zhu`）表達所有互動與狀態：連結底線、目前位置、焦點、進度、目前頁、懸停框。",
+      "**Do** 讓黃（`huang`）只畫天體符號、軌道環、拉丁學名、日期曜日符號與標籤外框，懸停時讓位給赤。",
+      "**Do** 把拉丁學名放在中文標題下方，接著放朱絲欄方印（SealDivider）。",
+      "**Do** 讓程式碼區塊在兩種模式都用 `code-xuan` 底與 one-dark-pro 語法色。",
+      "**Do** 讓星官與星點只出現在視窗左右邊緣，閱讀欄（768px）保持素面。",
+      "**Do** 新增顏色時同時定義淺色（青瓷）與深色（玄）兩個值，並維持小字對比。",
+      "**Do** 為每個動畫加上 `motion-reduce:animate-none` 或對應的 reduced-motion 分支。"
+    ],
+    "donts": [
+      "**Don't** 用米色、奶油色或羊皮紙當淺色底；淺色底是青瓷淡綠。",
+      "**Don't** 用珊瑚、陶土橘當強調色，也不要用紫藍漸層或霓虹當深色氛圍。",
+      "**Don't** 用黃、青或任何第二種顏色表達互動狀態。",
+      "**Don't** 加零偏移的光暈、霓虹外光或 `drop-shadow` 發光效果。",
+      "**Don't** 使用漸層文字（`bg-clip-text`）。",
+      "**Don't** 在內容區鋪方格紙或格線框線背景；古星圖格線只屬於首頁主視覺，且以放射遮罩淡出。",
+      "**Don't** 把星官或星點放進閱讀欄。",
+      "**Don't** 在標題上方放拉丁文或任何小標（eyebrow／kicker）。",
+      "**Don't** 用廉價中國風裝飾；東方意象只透過五行配色、朱絲欄、方印與敦煌式星官表達。"
+    ]
+  }
+}
