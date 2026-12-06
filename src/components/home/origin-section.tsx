@@ -11,14 +11,14 @@ function OrbitDiagram() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto aspect-square w-full max-w-[26rem] text-gold"
+      className="relative mx-auto aspect-square w-full max-w-[26rem] text-huang"
     >
       <CelestialGrid className="absolute inset-0 size-full animate-orbit-slow opacity-25 motion-reduce:animate-none" />
 
       {/* 土星軌道 */}
-      <div className="absolute inset-[16%] rounded-full border border-gold/30" />
+      <div className="absolute inset-[16%] rounded-full border border-huang/30" />
       <div className="absolute inset-[16%] animate-orbit motion-reduce:animate-none">
-        <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background p-2 ring-1 ring-gold/40">
+        <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background p-2 ring-1 ring-huang/40">
           <CelestialIcon
             name="saturn"
             className="size-7 animate-orbit [animation-direction:reverse] motion-reduce:animate-none"
@@ -27,9 +27,9 @@ function OrbitDiagram() {
       </div>
 
       {/* 水星軌道 */}
-      <div className="absolute inset-[33%] rounded-full border border-dashed border-gold/40" />
+      <div className="absolute inset-[33%] rounded-full border border-dashed border-huang/40" />
       <div className="absolute inset-[33%] animate-orbit-fast motion-reduce:animate-none">
-        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full bg-background p-1.5 ring-1 ring-gold/40">
+        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full bg-background p-1.5 ring-1 ring-huang/40">
           <CelestialIcon
             name="mercury"
             className="size-6 animate-orbit-fast [animation-direction:reverse] motion-reduce:animate-none"
@@ -41,7 +41,7 @@ function OrbitDiagram() {
       <div className="absolute inset-0 flex items-center justify-center">
         <CelestialIcon
           name="star"
-          className="size-10 animate-twinkle drop-shadow-[0_0_14px_var(--gold)] motion-reduce:animate-none"
+          className="size-10 animate-twinkle motion-reduce:animate-none"
         />
       </div>
     </div>
@@ -94,7 +94,7 @@ export function OriginSection() {
           >
             <Link
               href="/tech-page"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-medium tracking-[0.2em] text-background transition-opacity hover:opacity-90"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-huang px-7 py-3 text-sm font-medium tracking-[0.2em] text-background transition-opacity hover:opacity-90"
             >
               閱讀技術文章
               <CelestialIcon
@@ -104,9 +104,9 @@ export function OriginSection() {
             </Link>
             <Link
               href="/photo"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-7 py-3 text-sm font-medium tracking-[0.2em] transition-colors hover:border-gold hover:bg-gold/10"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-huang/40 px-7 py-3 text-sm font-medium tracking-[0.2em] transition-colors hover:border-zhu hover:bg-zhu/10"
             >
-              <CelestialIcon name="moon" className="size-4 text-gold" />
+              <CelestialIcon name="moon" className="size-4 text-huang" />
               瀏覽攝影集
             </Link>
           </motion.div>

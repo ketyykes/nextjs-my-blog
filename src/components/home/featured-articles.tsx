@@ -50,13 +50,13 @@ export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-gold/10 via-gold/5 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
+                    className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-zhu/10 via-zhu/4 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
                   />
 
-                  <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors duration-500 group-hover:text-gold">
+                  <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors duration-500 group-hover:text-zhu">
                     <CelestialIcon
                       name={WEEKDAY_ICONS[weekday]}
-                      className="size-4 text-gold/80"
+                      className="size-4 text-huang/80"
                     />
                     <time dateTime={date.format('YYYY-MM-DD')}>
                       {date.format('YYYY.MM.DD')}
@@ -66,7 +66,7 @@ export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
                     </span>
                   </div>
 
-                  <h3 className="col-span-2 row-start-2 line-clamp-2 text-base font-medium leading-snug transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-gold md:col-span-1 md:row-start-auto md:text-lg">
+                  <h3 className="col-span-2 row-start-2 line-clamp-2 text-base font-medium leading-snug transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-zhu md:col-span-1 md:row-start-auto md:text-lg">
                     {article.title}
                   </h3>
 
@@ -83,7 +83,7 @@ export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
 
                   <CelestialIcon
                     name="arrow-right"
-                    className="size-5 -translate-x-2 text-gold opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
+                    className="size-5 -translate-x-2 text-huang opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
                   />
                 </Link>
               </motion.li>
@@ -100,7 +100,7 @@ export function FeaturedArticles({ articles }: FeaturedArticlesProps) {
         >
           <Link
             href="/tech-page"
-            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-muted-foreground transition-colors hover:text-gold"
+            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-muted-foreground transition-colors hover:text-zhu"
           >
             查看全部文章
             <CelestialIcon

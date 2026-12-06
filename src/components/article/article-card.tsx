@@ -18,16 +18,16 @@ export function ArticleCard({ title, date, slug }: ArticleCardProps) {
     <Link href={`/tech-page/${slug}`} className="group block">
       <div
         data-slot="card"
-        className="relative grid grid-cols-[auto_1fr_auto] items-center gap-4 overflow-hidden rounded-xl border border-border/70 bg-card/70 px-4 py-4 transition-colors duration-500 hover:border-gold/60 md:gap-5 md:px-6"
+        className="relative grid grid-cols-[auto_1fr_auto] items-center gap-4 overflow-hidden rounded-xl border border-border/70 bg-card/70 px-4 py-4 transition-colors duration-500 hover:border-zhu/60 md:gap-5 md:px-6"
       >
-        {/* 懸停時的金色光帶 */}
+        {/* 懸停時的赤色光帶 */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-gold/12 via-gold/5 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
+          className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-zhu/10 via-zhu/4 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
         />
 
         <span
-          className="relative flex size-11 shrink-0 flex-col items-center justify-center rounded-full border border-gold/30 text-gold transition-colors duration-500 group-hover:border-gold"
+          className="relative flex size-11 shrink-0 flex-col items-center justify-center rounded-full border border-huang/30 text-huang transition-colors duration-500 group-hover:border-zhu"
           title={`${WEEKDAY_KANJI[weekday]}曜日`}
         >
           <CelestialIcon
@@ -37,7 +37,7 @@ export function ArticleCard({ title, date, slug }: ArticleCardProps) {
         </span>
 
         <div className="relative min-w-0">
-          <h3 className="font-semibold leading-snug transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-gold md:text-lg">
+          <h3 className="font-semibold leading-snug transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-zhu md:text-lg">
             {title}
           </h3>
           <p className="mt-1 font-mono text-xs tracking-wider text-muted-foreground">
@@ -49,7 +49,7 @@ export function ArticleCard({ title, date, slug }: ArticleCardProps) {
 
         <CelestialIcon
           name="arrow-right"
-          className="relative size-5 -translate-x-2 text-gold opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
+          className="relative size-5 -translate-x-2 text-huang opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
         />
       </div>
     </Link>

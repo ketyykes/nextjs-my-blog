@@ -12,8 +12,13 @@
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-noto-serif-tc), 'Songti TC', serif;
   --font-display: var(--font-cinzel), var(--font-noto-serif-tc), serif;
-  --color-gold: var(--gold);
-  --color-parchment: var(--parchment);
+  /* 五行七曜：赤是唯一互動強調、黃是點綴、青只在星雲與星官 */
+  --color-zhu: var(--zhu);
+  --color-zhu-faded: var(--zhu-faded);
+  --color-huang: var(--huang);
+  --color-qing: var(--qing);
+  --color-ground: var(--ground);
+  --color-code: var(--code);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -113,32 +118,40 @@
 
 :root {
   --radius: 0.625rem;
-  /* 黃銅金（淺色模式需在白底維持可讀對比） */
-  --gold: oklch(0.52 0.1 75);
-  /* 古星圖羊皮紙 */
-  --parchment: oklch(0.945 0.028 85);
-  /* 全站背景的星雲色暈（淺色模式是淡淡的黃銅與墨色暈染） */
-  --nebula-a: oklch(0.8 0.07 75 / 0.22);
-  --nebula-b: oklch(0.7 0.04 260 / 0.12);
-  /* 淺色模式整站是羊皮紙底、墨色文字 */
-  --background: oklch(0.965 0.018 85);
-  --foreground: oklch(0.2 0.035 260);
-  --card: oklch(0.985 0.012 85);
-  --card-foreground: oklch(0.2 0.035 260);
-  --popover: oklch(0.985 0.012 85);
-  --popover-foreground: oklch(0.2 0.035 260);
-  --primary: oklch(0.24 0.045 262);
-  --primary-foreground: oklch(0.97 0.015 85);
-  --secondary: oklch(0.925 0.025 82);
-  --secondary-foreground: oklch(0.24 0.045 262);
-  --muted: oklch(0.925 0.025 82);
-  --muted-foreground: oklch(0.47 0.035 65);
-  --accent: oklch(0.915 0.03 82);
-  --accent-foreground: oklch(0.24 0.045 262);
+  /* 赤（火）：偏冷的正紅，刻意避開珊瑚與陶土橘 */
+  --zhu: oklch(0.52 0.21 20);
+  /* 讀過的連結底線：褪色的赤（:visited 不吃透明度，所以用實色） */
+  --zhu-faded: oklch(0.78 0.07 20);
+  /* 黃（土）：曜日符號、軌道環、標籤框、拉丁學名；淺色底上需維持小字對比 */
+  --huang: oklch(0.46 0.1 70);
+  /* 青（木）：只出現在星雲與星官 */
+  --qing: oklch(0.5 0.08 190);
+  /* 首頁主視覺的底，與整站底色一致 */
+  --ground: oklch(0.962 0.02 165);
+  /* 程式碼區塊：兩種模式都用玄色系 */
+  --code: oklch(0.175 0.042 264);
+  /* 星雲色暈：淺色是極淡的赤粉與青（不用黃，避免底色變米白） */
+  --nebula-a: oklch(0.88 0.045 12 / 0.18);
+  --nebula-b: oklch(0.86 0.05 190 / 0.34);
+  /* 淺色模式：青瓷淡綠底，字墨就是深色模式的玄色底 */
+  --background: oklch(0.962 0.02 165);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(0.985 0.01 165);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(0.985 0.01 165);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.2 0.045 264);
+  --primary-foreground: oklch(0.97 0.012 165);
+  --secondary: oklch(0.93 0.025 165);
+  --secondary-foreground: oklch(0.2 0.045 264);
+  --muted: oklch(0.93 0.025 165);
+  --muted-foreground: oklch(0.44 0.03 220);
+  --accent: oklch(0.92 0.03 165);
+  --accent-foreground: oklch(0.2 0.045 264);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.86 0.03 80);
-  --input: oklch(0.86 0.03 80);
-  --ring: oklch(0.6 0.09 75);
+  --border: oklch(0.86 0.03 170);
+  --input: oklch(0.86 0.03 170);
+  --ring: oklch(0.52 0.21 20);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -155,28 +168,34 @@
 }
 
 .dark {
-  --gold: oklch(0.8 0.1 85);
-  --parchment: oklch(0.129 0.042 264.695);
-  --nebula-a: oklch(0.35 0.14 300 / 0.28);
-  --nebula-b: oklch(0.42 0.1 220 / 0.18);
+  --zhu: oklch(0.66 0.2 18);
+  --zhu-faded: oklch(0.45 0.09 18);
+  --huang: oklch(0.78 0.12 75);
+  --qing: oklch(0.72 0.09 190);
+  --ground: oklch(0.129 0.042 264.695);
+  --code: oklch(0.175 0.042 264);
+  /* 真實星雲色：左上 Hα 暖橘、右下 OIII 青綠，取代紫藍色暈 */
+  --nebula-a: oklch(0.62 0.14 45 / 0.17);
+  --nebula-b: oklch(0.7 0.09 190 / 0.14);
+  /* 深色模式：玄色深空底、白（金）字 */
   --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --foreground: oklch(0.95 0.008 160);
+  --card: oklch(0.18 0.04 264);
+  --card-foreground: oklch(0.95 0.008 160);
+  --popover: oklch(0.18 0.04 264);
+  --popover-foreground: oklch(0.95 0.008 160);
+  --primary: oklch(0.95 0.008 160);
+  --primary-foreground: oklch(0.18 0.04 264);
+  --secondary: oklch(0.25 0.04 262);
+  --secondary-foreground: oklch(0.95 0.008 160);
+  --muted: oklch(0.25 0.04 262);
+  --muted-foreground: oklch(0.74 0.02 200);
+  --accent: oklch(0.25 0.04 262);
+  --accent-foreground: oklch(0.95 0.008 160);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --border: oklch(0.95 0.008 160 / 12%);
+  --input: oklch(0.95 0.008 160 / 16%);
+  --ring: oklch(0.66 0.2 18);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -198,12 +217,60 @@
   }
   body {
     @apply bg-background text-foreground;
+    caret-color: var(--zhu);
+    accent-color: var(--zhu);
+  }
+  /* 瀏覽器原生表面也用自己的顏色：選取、捲軸 */
+  ::selection {
+    background-color: color-mix(in oklch, var(--zhu) 28%, transparent);
+  }
+  html {
+    scrollbar-color: color-mix(in oklch, var(--foreground) 28%, transparent)
+      transparent;
   }
 }
 
-/* Code block styles */
+/*
+ * 文章內文：字色取自前景墨色而不是 slate 灰，連結是墨色字配赤色底線，
+ * 讀過的連結底線褪成淡赤。放在 layer 之外，才能蓋過 typography 外掛的變數。
+ */
+.prose {
+  --tw-prose-body: color-mix(in oklch, var(--foreground) 86%, var(--background));
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: color-mix(in oklch, var(--huang) 70%, transparent);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: color-mix(in oklch, var(--huang) 60%, transparent);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: oklch(0.92 0.01 160);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.prose a {
+  text-decoration-color: var(--zhu);
+  text-underline-offset: 4px;
+  transition: color 0.3s ease-out;
+}
+
+.prose a:visited {
+  text-decoration-color: var(--zhu-faded);
+}
+
+.prose a:hover {
+  color: var(--zhu);
+}
+
+/* Code block styles：蓋過 Shiki 寫在行內的 one-dark-pro 底色，語法顏色不動 */
 .prose pre {
   @apply rounded-lg border border-border;
+  background-color: var(--code) !important;
 }
 
 .prose pre > code {
@@ -229,9 +296,10 @@
   @apply rounded bg-muted px-1.5 py-0.5 text-sm;
 }
 
-/* Mermaid diagram styles */
+/* Mermaid diagram styles：固定的青瓷圖版，搭配 MERMAID_THEME_VARIABLES */
 .mermaid {
-  @apply my-4 flex justify-center;
+  @apply my-4 flex justify-center rounded-lg border border-border p-4;
+  background-color: #e7f7ef;
 }
 
 .mermaid svg {

@@ -57,6 +57,15 @@ describe('Navbar', () => {
     expect(techPageLink).toHaveClass('text-primary')
   })
 
+  it('should highlight the section link on a nested page but not the home link', () => {
+    mockPathname.mockReturnValue('/tech-page/2022-08-10-0910')
+    render(<Navbar />)
+    const techPageLink = screen.getAllByRole('link', { name: '技術文章' })[0]
+    const homeLink = screen.getAllByRole('link', { name: '首頁' })[0]
+    expect(techPageLink).toHaveClass('text-primary')
+    expect(homeLink).not.toHaveClass('text-primary')
+  })
+
   it('should render ThemeToggle', () => {
     render(<Navbar />)
     expect(screen.getAllByTestId('theme-toggle').length).toBeGreaterThan(0)

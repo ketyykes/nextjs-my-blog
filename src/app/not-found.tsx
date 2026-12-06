@@ -19,16 +19,16 @@ export default function NotFound() {
       <div className="flex flex-wrap justify-center gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-3 rounded-full bg-gold px-7 py-3 text-sm tracking-[0.2em] text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-3 rounded-full bg-zhu px-7 py-3 text-sm tracking-[0.2em] text-primary-foreground transition-opacity hover:opacity-90"
         >
           <CelestialIcon name="star" className="size-3" />
           返回首頁
         </Link>
         <Link
           href="/tech-page"
-          className="inline-flex items-center gap-3 rounded-full border border-gold/40 px-7 py-3 text-sm tracking-[0.2em] transition-colors hover:border-gold hover:bg-gold/10"
+          className="inline-flex items-center gap-3 rounded-full border border-huang/40 px-7 py-3 text-sm tracking-[0.2em] transition-colors hover:border-zhu hover:bg-zhu/10"
         >
-          <CelestialIcon name="mercury" className="size-4 text-gold" />
+          <CelestialIcon name="mercury" className="size-4 text-huang" />
           技術文章
         </Link>
       </div>

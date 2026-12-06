@@ -74,15 +74,15 @@ interface NebulaCloud {
 }
 
 const DARK_CLOUDS: NebulaCloud[] = [
-  { position: [-7, 4, -24], scale: [34, 22, 1], rotation: 0.3, seed: 1.7, color: '#3b2a8a', accent: '#b0428f' },
-  { position: [9, -1, -28], scale: [38, 24, 1], rotation: -0.4, seed: 7.3, color: '#123a6b', accent: '#2a8fa0' },
-  { position: [0, 6, -18], scale: [26, 14, 1], rotation: 0.1, seed: 4.1, color: '#5a3a1a', accent: '#c48a3a' },
+  { position: [-7, 4, -24], scale: [34, 22, 1], rotation: 0.3, seed: 1.7, color: '#3a1410', accent: '#c96736' },
+  { position: [9, -1, -28], scale: [38, 24, 1], rotation: -0.4, seed: 7.3, color: '#0f3436', accent: '#52b0ab' },
+  { position: [0, 6, -18], scale: [26, 14, 1], rotation: 0.1, seed: 4.1, color: '#3d2a0e', accent: '#d8953d' },
 ]
 
-/** 淺色模式：羊皮紙上的淡淡水墨暈染 */
+/** 淺色模式：青瓷底上的淡淡青綠與藍灰暈染（不用土黃，避免底色變米白） */
 const LIGHT_CLOUDS: NebulaCloud[] = [
-  { position: [-7, 4, -24], scale: [34, 22, 1], rotation: 0.3, seed: 1.7, color: '#8a6a3a', accent: '#6a4a6a' },
-  { position: [9, -1, -28], scale: [38, 24, 1], rotation: -0.4, seed: 7.3, color: '#5a6a8a', accent: '#8a7a5a' },
+  { position: [-7, 4, -24], scale: [34, 22, 1], rotation: 0.3, seed: 1.7, color: '#6a9a94', accent: '#8a9ab8' },
+  { position: [9, -1, -28], scale: [38, 24, 1], rotation: -0.4, seed: 7.3, color: '#4f8a86', accent: '#7a8aa8' },
 ]
 
 interface NebulaProps {

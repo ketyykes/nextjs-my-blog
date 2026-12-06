@@ -7,6 +7,32 @@ interface MermaidRendererProps {
   content: string
 }
 
+/**
+ * 圖表畫在固定的青瓷淡綠圖版上（兩種模式都一樣，就像程式碼區塊兩種模式都是玄色），
+ * 因為 Mermaid 把顏色寫死在 SVG 裡，切換主題時不會重畫。
+ */
+export const MERMAID_THEME_VARIABLES = {
+  background: '#e7f7ef',
+  primaryColor: '#f4fbf7',
+  primaryBorderColor: '#7a5a22',
+  primaryTextColor: '#020618',
+  secondaryColor: '#dcefe7',
+  tertiaryColor: '#eef7f2',
+  lineColor: '#101a2f',
+  textColor: '#020618',
+  noteBkgColor: '#f4fbf7',
+  noteBorderColor: '#c50031',
+}
+
+/**
+ * Mermaid 程式碼區塊的選擇器
+ *
+ * rehype-pretty-code 輸出的是 `data-language="mermaid"`，不會有 `language-mermaid` 類別；
+ * 兩種都比對，舊格式的 HTML 也能渲染。
+ */
+export const MERMAID_CODE_SELECTOR =
+  'code.language-mermaid, code[data-language="mermaid"]'
+
 interface RenderError {
   id: string
   message: string
@@ -23,11 +49,12 @@ export function MermaidRenderer({ content }: MermaidRendererProps) {
 
       mermaid.initialize({
         startOnLoad: false,
-        theme: 'default',
+        theme: 'base',
+        themeVariables: MERMAID_THEME_VARIABLES,
         securityLevel: 'loose',
       })
 
-      const codeBlocks = document.querySelectorAll('code.language-mermaid')
+      const codeBlocks = document.querySelectorAll(MERMAID_CODE_SELECTOR)
       const newErrors: RenderError[] = []
 
       for (const block of codeBlocks) {

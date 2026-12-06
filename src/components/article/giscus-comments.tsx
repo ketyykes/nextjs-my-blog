@@ -18,7 +18,8 @@ export function GiscusComments() {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="bottom"
-        theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+        // 深色用透明底，讓留言區直接落在玄色深空上，而不是 GitHub 的灰黑
+        theme={resolvedTheme === 'dark' ? 'transparent_dark' : 'light'}
         lang="zh-TW"
         loading="lazy"
       />

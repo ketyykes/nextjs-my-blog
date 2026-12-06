@@ -9,7 +9,7 @@ import { createRandom } from '@/lib/random'
 
 type Rgb = [number, number, number]
 
-/** 暗色：白星為主，夾雜暖金與冷藍；淺色：古星圖墨點 */
+/** 暗色：白星為主，夾雜暖黃與冷藍；淺色：玄墨星點為主，少量青綠與土黃 */
 const DARK_PALETTE: Rgb[] = [
   [1, 1, 1],
   [1, 1, 1],
@@ -17,10 +17,10 @@ const DARK_PALETTE: Rgb[] = [
   [0.76, 0.85, 1],
 ]
 const LIGHT_PALETTE: Rgb[] = [
-  [0.27, 0.21, 0.12],
-  [0.27, 0.21, 0.12],
+  [0.09, 0.12, 0.2],
+  [0.09, 0.12, 0.2],
+  [0.18, 0.35, 0.34],
   [0.48, 0.36, 0.16],
-  [0.2, 0.18, 0.16],
 ]
 
 function buildStarData(count: number, isDark: boolean): GlowPointsData {

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/shared/theme-toggle'
 import { SearchCommand } from '@/components/search'
 import { BrandMark, CelestialIcon } from '@/components/icons'
+import { SealMark } from './seal-mark'
 
 const navLinks = [
   { href: '/', label: '首頁' },
@@ -17,6 +18,14 @@ const navLinks = [
   { href: '/photo', label: '攝影集' },
   { href: '/tags', label: '標籤' },
 ]
+
+/** 目前路徑是否屬於這個導覽項目：子頁面（例如 /tech-page/某篇文章）也算 */
+function isLinkActive(pathname: string, href: string) {
+  if (pathname === href) {
+    return true
+  }
+  return href !== '/' && pathname.startsWith(`${href}/`)
+}
 
 /**
  * 判斷捲動方向的最小位移（px）
@@ -96,11 +105,11 @@ export function Navbar({ articles }: NavbarProps) {
         isVisible ? 'translate-y-0' : '-translate-y-full'
       )}
     >
-      {/* 金色細線（捲動後出現） */}
+      {/* 底部細線（捲動後出現） */}
       <div
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent transition-opacity duration-500',
+          'pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent transition-opacity duration-500',
           isTransparent ? 'opacity-0' : 'opacity-100'
         )}
       />
@@ -113,7 +122,7 @@ export function Navbar({ articles }: NavbarProps) {
         >
           <BrandMark
             draw
-            className="text-gold transition-transform duration-700 group-hover:rotate-[8deg]"
+            className="text-huang transition-transform duration-700 group-hover:rotate-[8deg]"
           />
           水土曜來了
         </Link>
@@ -121,7 +130,7 @@ export function Navbar({ articles }: NavbarProps) {
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href
+            const isActive = isLinkActive(pathname, link.href)
 
             return (
               <Link
@@ -129,7 +138,7 @@ export function Navbar({ articles }: NavbarProps) {
                 href={link.href}
                 className={cn(
                   'relative text-sm font-medium tracking-wide transition-colors hover:text-primary',
-                  'after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-center after:scale-x-0 after:bg-gold/70 after:transition-transform after:duration-300 hover:after:scale-x-100',
+                  'after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-center after:scale-x-0 after:bg-zhu/70 after:transition-transform after:duration-300 hover:after:scale-x-100',
                   isActive ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
@@ -137,9 +146,9 @@ export function Navbar({ articles }: NavbarProps) {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-3.5 left-[calc(50%-4px)] text-gold duration-500 animate-in fade-in-0 zoom-in-0"
+                    className="absolute -bottom-3.5 left-[calc(50%-4px)] text-zhu duration-500 animate-in fade-in-0 zoom-in-0"
                   >
-                    <CelestialIcon name="star" className="size-2" />
+                    <SealMark className="size-2" />
                   </span>
                 )}
               </Link>
@@ -194,17 +203,19 @@ export function Navbar({ articles }: NavbarProps) {
                   href={link.href}
                   className={cn(
                     'flex items-center gap-3 py-2.5 font-serif text-base font-medium transition-colors hover:text-primary',
-                    pathname === link.href
+                    isLinkActive(pathname, link.href)
                       ? 'text-primary'
                       : 'text-muted-foreground'
                   )}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <CelestialIcon
-                    name="star"
+                  <SealMark
+                    hollow={!isLinkActive(pathname, link.href)}
                     className={cn(
-                      'size-2.5 text-gold transition-opacity',
-                      pathname === link.href ? 'opacity-100' : 'opacity-30'
+                      'size-2.5 transition-colors',
+                      isLinkActive(pathname, link.href)
+                        ? 'text-zhu'
+                        : 'text-muted-foreground/50'
                     )}
                   />
                   {link.label}
@@ -219,7 +230,7 @@ export function Navbar({ articles }: NavbarProps) {
             >
               <CelestialIcon
                 name="arrow-up-right"
-                className="size-2.5 text-gold opacity-30"
+                className="size-2.5 text-huang opacity-30"
               />
               筆記站
             </a>

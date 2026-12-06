@@ -44,7 +44,7 @@ export function ReadingProgress() {
     >
       <div
         ref={barRef}
-        className="h-full origin-left scale-x-0 bg-gradient-to-r from-gold/40 via-gold to-gold shadow-[0_0_8px_var(--color-gold)]"
+        className="h-full origin-left scale-x-0 bg-zhu"
       />
     </div>
   )

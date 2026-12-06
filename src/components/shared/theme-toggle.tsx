@@ -38,7 +38,7 @@ export function ThemeToggle() {
           深色
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('system')}>
-          系統
+          跟隨系統
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

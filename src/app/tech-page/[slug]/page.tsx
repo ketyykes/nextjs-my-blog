@@ -9,7 +9,7 @@ import {
   GiscusComments,
   ReadingProgress,
 } from '@/components/article'
-import { PageHeader } from '@/components/layout'
+import { PageHeader, SealDivider } from '@/components/layout'
 import { CelestialIcon, WEEKDAY_ICONS, WEEKDAY_KANJI } from '@/components/icons'
 import { tagToSlug } from '@/lib/tags'
 import {
@@ -101,12 +101,12 @@ export default async function TechPageDynamic({ params }: PageProps) {
   return (
     <div className="container mx-auto px-4 pb-16 pt-12 md:pt-20">
       <ReadingProgress />
-      <article className="prose prose-slate mx-auto max-w-3xl dark:prose-invert prose-headings:font-serif prose-headings:tracking-wide prose-a:text-gold prose-a:decoration-gold/40 prose-a:underline-offset-4 hover:prose-a:decoration-gold prose-blockquote:border-l-gold/60 prose-hr:border-gold/30">
+      <article className="prose mx-auto max-w-3xl prose-headings:font-serif prose-headings:tracking-wide">
         <header className="not-prose mb-12 text-center">
           <p className="flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-muted-foreground">
             <CelestialIcon
               name={WEEKDAY_ICONS[weekday]}
-              className="size-4 text-gold"
+              className="size-4 text-huang"
             />
             <time dateTime={publishedAt.format('YYYY-MM-DD')}>
               {formattedDate}
@@ -114,7 +114,7 @@ export default async function TechPageDynamic({ params }: PageProps) {
             <span aria-hidden="true">·</span>
             <span>{WEEKDAY_KANJI[weekday]}曜日的觀測</span>
           </p>
-          <h1 className="mt-5 font-serif text-3xl font-black leading-tight tracking-wide md:text-5xl md:leading-tight">
+          <h1 className="mt-5 font-serif text-3xl font-black text-foreground leading-tight tracking-wide md:text-5xl md:leading-tight">
             {article.title}
           </h1>
           {article.tags.length > 0 && (
@@ -123,21 +123,14 @@ export default async function TechPageDynamic({ params }: PageProps) {
                 <Link
                   key={tag}
                   href={`/tags/${tagToSlug(tag)}`}
-                  className="rounded-full border border-gold/30 px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+                  className="rounded-full border border-huang/30 px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-zhu hover:text-zhu"
                 >
                   #{tag}
                 </Link>
               ))}
             </div>
           )}
-          <div
-            aria-hidden="true"
-            className="mt-8 flex items-center justify-center gap-3 text-gold"
-          >
-            <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold/70" />
-            <CelestialIcon name="star" className="size-3" />
-            <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold/70" />
-          </div>
+          <SealDivider className="mt-8 justify-center" />
         </header>
         <ArticleContent html={article.html} />
       </article>

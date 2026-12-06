@@ -22,20 +22,20 @@ interface GalaxyPalette {
   dust: string
 }
 
-/** 深色：暖金核心、藍紫外圍的發光星系 */
+/** 深色：暖黃核心、OIII 青綠外圍、Hα 赤色塵帶的發光星系 */
 const DARK_PALETTE: GalaxyPalette = {
   core: '#fff1d0',
   inner: '#ffc27a',
-  outer: '#5f6dff',
-  dust: '#c48bff',
+  outer: '#6fc4bf',
+  dust: '#b8343c',
 }
 
-/** 淺色：羊皮紙上的墨色與黃銅點描版畫 */
+/** 淺色：青瓷底上的玄墨點描版畫，黃只留給核心、赤只點在少數塵帶 */
 const LIGHT_PALETTE: GalaxyPalette = {
-  core: '#3b2408',
-  inner: '#6b4512',
-  outer: '#1f2c55',
-  dust: '#7a4a6a',
+  core: '#9a6a1c',
+  inner: '#1c2540',
+  outer: '#2f6a66',
+  dust: '#a3213a',
 }
 
 interface GalaxyData {

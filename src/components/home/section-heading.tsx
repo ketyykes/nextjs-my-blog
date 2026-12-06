@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
-import { CelestialIcon } from '@/components/icons'
+import { SealDivider } from '@/components/layout/seal-mark'
 
 interface SectionHeadingProps {
   /** 拉丁文小標，呼應古星圖的標註 */
@@ -31,17 +31,12 @@ export function SectionHeading({
         isCenter ? 'items-center text-center' : 'items-start text-left'
       )}
     >
-      <p className="font-display text-xs tracking-[0.5em] text-gold">{latin}</p>
-      <h2 className="mt-3 font-serif text-3xl font-bold tracking-wide md:text-5xl">
+      <h2 className="font-serif text-3xl font-bold tracking-wide md:text-5xl">
         {title}
       </h2>
-      <div className="mt-5 flex items-center gap-3 text-gold">
-        {isCenter && (
-          <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold/60" />
-        )}
-        <CelestialIcon name="star" className="size-3" />
-        <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold/60" />
-      </div>
+      {/* 拉丁文在標題下方，像圖鑑裡中文名下的學名 */}
+      <p className="mt-3 font-display text-xs tracking-[0.5em] text-huang">{latin}</p>
+      <SealDivider className="mt-5" align={isCenter ? 'center' : 'start'} />
       {description && (
         <p className="mt-4 text-muted-foreground">{description}</p>
       )}

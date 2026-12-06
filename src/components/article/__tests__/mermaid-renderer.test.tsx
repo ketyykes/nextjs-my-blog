@@ -12,7 +12,11 @@ vi.mock('mermaid', () => {
 })
 
 // Import after mocking
-import { MermaidRenderer } from '../mermaid-renderer'
+import {
+  MermaidRenderer,
+  MERMAID_CODE_SELECTOR,
+  MERMAID_THEME_VARIABLES,
+} from '../mermaid-renderer'
 import mermaid from 'mermaid'
 
 describe('MermaidRenderer', () => {
@@ -38,7 +42,8 @@ describe('MermaidRenderer', () => {
     await waitFor(() => {
       expect(mermaid.initialize).toHaveBeenCalledWith({
         startOnLoad: false,
-        theme: 'default',
+        theme: 'base',
+        themeVariables: MERMAID_THEME_VARIABLES,
         securityLevel: 'loose',
       })
     })
@@ -91,7 +96,7 @@ describe('MermaidRenderer', () => {
     // Mock querySelectorAll to return element without parent
     const originalQuerySelectorAll = document.querySelectorAll.bind(document)
     document.querySelectorAll = vi.fn().mockImplementation((selector) => {
-      if (selector === 'code.language-mermaid') {
+      if (selector === MERMAID_CODE_SELECTOR) {
         return [code]
       }
       return originalQuerySelectorAll(selector)
@@ -147,6 +152,28 @@ describe('MermaidRenderer', () => {
       const mermaidDiv = document.querySelector('.mermaid')
       expect(mermaidDiv).toBeTruthy()
       expect(mermaidDiv?.innerHTML).toBe('<svg>mocked svg</svg>')
+    })
+  })
+
+  it('should render rehype-pretty-code blocks marked with data-language', async () => {
+    // 直接建立節點，避免 happy-dom 解析含有 --> 的 HTML 字串時重複文字
+    const pre = document.createElement('pre')
+    const code = document.createElement('code')
+    code.dataset.language = 'mermaid'
+    code.textContent = 'graph TD; A-->B;'
+    pre.appendChild(code)
+    document.body.appendChild(pre)
+
+    await act(async () => {
+      render(<MermaidRenderer content="test" />)
+    })
+
+    await waitFor(() => {
+      expect(mermaid.render).toHaveBeenCalledWith(
+        expect.stringMatching(/^mermaid-/),
+        'graph TD; A-->B;'
+      )
+      expect(document.querySelector('.mermaid')).toBeTruthy()
     })
   })
 

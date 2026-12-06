@@ -67,7 +67,7 @@ export function ScrambleTitle({ text, className }: ScrambleTitleProps) {
             }}
             className={cn(
               'inline-block w-[1em] text-center [font-variant-emoji:text]',
-              !isSettled && 'text-gold'
+              !isSettled && 'text-huang'
             )}
           >
             {character}

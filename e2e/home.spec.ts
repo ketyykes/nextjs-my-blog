@@ -70,7 +70,7 @@ test.describe('首頁', () => {
     // 應該顯示主題選項（中文）
     await expect(page.getByRole('menuitem', { name: '淺色' })).toBeVisible()
     await expect(page.getByRole('menuitem', { name: '深色' })).toBeVisible()
-    await expect(page.getByRole('menuitem', { name: '系統' })).toBeVisible()
+    await expect(page.getByRole('menuitem', { name: '跟隨系統' })).toBeVisible()
   })
 })
 

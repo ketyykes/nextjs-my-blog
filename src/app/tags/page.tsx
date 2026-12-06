@@ -12,7 +12,7 @@ export const metadata = {
 /** 依文章數決定星等：文章越多，星星越大越亮 */
 function getMagnitudeClass(count: number) {
   if (count >= 10) {
-    return 'size-4 opacity-100 drop-shadow-[0_0_6px_var(--color-gold)]'
+    return 'size-4 opacity-100'
   }
   if (count >= 4) {
     return 'size-3 opacity-80'
@@ -36,12 +36,12 @@ export default function TagsPage() {
           <Link
             key={tag}
             href={`/tags/${tagToSlug(tag)}`}
-            className="group inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card/60 px-4 py-2 text-sm transition-colors duration-300 hover:border-gold hover:bg-gold/10 hover:text-gold"
+            className="group inline-flex items-center gap-2 rounded-full border border-huang/25 bg-card/60 px-4 py-2 text-sm transition-colors duration-300 hover:border-zhu hover:bg-zhu/10 hover:text-zhu"
           >
             <CelestialIcon
               name="star"
               className={cn(
-                'text-gold transition-transform duration-500 group-hover:rotate-45',
+                'text-huang transition-transform duration-500 group-hover:rotate-45',
                 getMagnitudeClass(count)
               )}
             />

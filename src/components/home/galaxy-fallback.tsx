@@ -44,6 +44,7 @@ const DOTS = buildDots(1400)
  * 星系點描（無硬體 WebGL 時取代 3D 場景）
  *
  * 以星點畫出螺旋旋臂並壓扁成斜視角，整個盤面以 CSS 緩慢自轉。
+ * 星點跟著 currentColor，核心固定用黃（土），淺色模式才不會整團變成褐色。
  */
 export function GalaxyFallback({ className }: { className?: string }) {
   return (
@@ -55,9 +56,9 @@ export function GalaxyFallback({ className }: { className?: string }) {
     >
       <defs>
         <radialGradient id="galaxy-fallback-core">
-          <stop offset="0%" stopColor="currentColor" stopOpacity={0.7} />
-          <stop offset="35%" stopColor="currentColor" stopOpacity={0.18} />
-          <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
+          <stop offset="0%" stopColor="var(--huang)" stopOpacity={0.7} />
+          <stop offset="35%" stopColor="var(--huang)" stopOpacity={0.18} />
+          <stop offset="100%" stopColor="var(--huang)" stopOpacity={0} />
         </radialGradient>
       </defs>
 

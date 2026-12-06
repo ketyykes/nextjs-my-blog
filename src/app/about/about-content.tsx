@@ -47,8 +47,8 @@ export function AboutContent() {
         description="自我與起點"
       />
 
-      <div className="mx-auto max-w-[760px] rounded-2xl border border-gold/20 bg-card/70 p-6 md:p-12">
-        <div className="relative mb-10 overflow-hidden rounded-xl ring-1 ring-gold/30">
+      <div className="mx-auto max-w-[760px] rounded-2xl border border-huang/20 bg-card/70 p-6 md:p-12">
+        <div className="relative mb-10 overflow-hidden rounded-xl ring-1 ring-huang/30">
           {loading && <Skeleton className="aspect-[4/3] w-full rounded" />}
           <Image
             src={AVATAR_URL}
@@ -71,9 +71,9 @@ export function AboutContent() {
           {PLANETS.map((planet) => (
             <div
               key={planet.latin}
-              className="group flex gap-4 rounded-xl border border-gold/20 p-5 transition-colors duration-500 hover:border-gold/60"
+              className="group flex gap-4 rounded-xl border border-huang/20 p-5 transition-colors duration-500 hover:border-zhu/60"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-gold/30 text-gold">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-huang/30 text-huang">
                 <CelestialIcon
                   name={planet.icon}
                   strokeWidth={1.2}
@@ -81,12 +81,12 @@ export function AboutContent() {
                 />
               </span>
               <div>
-                <p className="font-display text-[10px] tracking-[0.35em] text-gold">
-                  {planet.latin}
-                </p>
-                <h2 className="mt-1 font-serif text-lg font-bold">
+                <h2 className="font-serif text-lg font-bold">
                   {planet.weekday}・{planet.planet}
                 </h2>
+                <p className="mt-1 font-display text-[10px] tracking-[0.35em] text-huang">
+                  {planet.latin}
+                </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {planet.meaning}
                 </p>

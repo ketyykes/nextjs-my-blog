@@ -86,27 +86,27 @@ export function ObservatoryIndex() {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.4, delay: 0.1 + index * 0.08, ease: 'easeInOut' }}
-                className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-gold/70 via-border to-border/40"
+                className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-huang/70 via-border to-border/40"
               />
 
               <Link
                 href={entry.href}
                 className="group relative grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-5 gap-y-1 overflow-hidden px-2 py-8 md:grid-cols-[4.5rem_3rem_15rem_1fr_auto] md:gap-x-8 md:px-4"
               >
-                {/* 懸停時的金色光帶 */}
+                {/* 懸停時的赤色光帶 */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-gold/15 via-gold/5 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-zhu/10 via-zhu/4 to-transparent transition-transform duration-700 ease-out group-hover:scale-x-100"
                 />
 
                 <DrawnIcon
                   name={entry.icon}
                   delay={0.2 + index * 0.1}
                   strokeWidth={1.2}
-                  className="row-span-2 size-12 text-gold transition-transform duration-700 group-hover:rotate-[18deg] group-hover:scale-110 md:row-span-1 md:size-14"
+                  className="row-span-2 size-12 text-huang transition-transform duration-700 group-hover:rotate-[18deg] group-hover:scale-110 md:row-span-1 md:size-14"
                 />
 
-                <span className="hidden font-display text-sm text-gold/70 md:block">
+                <span className="hidden font-display text-sm text-huang/70 md:block">
                   {entry.numeral}
                 </span>
 
@@ -125,7 +125,7 @@ export function ObservatoryIndex() {
 
                 <CelestialIcon
                   name="arrow-right"
-                  className="col-start-3 row-span-2 row-start-1 size-6 self-center text-muted-foreground transition-all duration-500 group-hover:translate-x-1 group-hover:text-gold md:col-start-auto md:row-span-1 md:row-start-auto"
+                  className="col-start-3 row-span-2 row-start-1 size-6 self-center text-muted-foreground transition-all duration-500 group-hover:translate-x-1 group-hover:text-zhu md:col-start-auto md:row-span-1 md:row-start-auto"
                 />
               </Link>
             </motion.li>

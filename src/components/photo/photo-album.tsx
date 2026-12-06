@@ -45,7 +45,7 @@ export function PhotoAlbum() {
               alt={`Instagram post ${index + 1}`}
               width={400}
               height={500}
-              className="w-full rounded-2xl ring-1 ring-gold/10 transition-[filter,box-shadow] duration-500 hover:shadow-[0_0_36px_-10px_var(--color-gold)] hover:brightness-110"
+              className="w-full rounded-2xl ring-1 ring-huang/10 transition-[filter] duration-500 hover:brightness-110"
               onLoad={handleImageLoad}
               loading="eager"
               unoptimized

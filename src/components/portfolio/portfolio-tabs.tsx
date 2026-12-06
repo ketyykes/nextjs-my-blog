@@ -6,14 +6,14 @@ import portfolioData from '@/data/portfolio.json'
 
 /** 分頁標籤：拉丁字體、啟用時金色文字與底線 */
 const TRIGGER_CLASS =
-  'cursor-pointer font-display text-xs tracking-[0.25em] after:bg-gold data-[state=active]:text-gold dark:data-[state=active]:text-gold'
+  'cursor-pointer font-display text-xs tracking-[0.25em] after:bg-zhu data-[state=active]:text-zhu dark:data-[state=active]:text-zhu'
 
 export function PortfolioTabs() {
   return (
     <Tabs defaultValue="frontend" className="w-full">
       <TabsList
         variant="line"
-        className="mx-auto flex h-11 w-full max-w-md border-b border-gold/20"
+        className="mx-auto flex h-11 w-full max-w-md border-b border-huang/20"
       >
         <TabsTrigger value="frontend" className={TRIGGER_CLASS}>
           Front-end

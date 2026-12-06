@@ -17,8 +17,10 @@ import { Nebula } from './nebula'
 import { MercuryOrbit } from './mercury-orbit'
 import { Saturn } from './saturn'
 
-const DARK_BACKGROUND = '#050817'
-const LIGHT_BACKGROUND = '#f2e8d2'
+/** 與全站玄色底一致 */
+const DARK_BACKGROUND = '#020618'
+/** 與全站青瓷淡綠底一致（不再是米色羊皮紙） */
+const LIGHT_BACKGROUND = '#e7f7ef'
 
 /** 盤面傾斜：從斜上方看星系，旋臂才看得出螺旋 */
 const GALAXY_ROTATION: [number, number, number] = [0.62, 0, 0.28]
@@ -96,7 +98,7 @@ function CoreGlow({ position }: { position: [number, number, number] }) {
       const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128)
       gradient.addColorStop(0, 'rgba(255, 240, 210, 1)')
       gradient.addColorStop(0.18, 'rgba(255, 200, 130, 0.55)')
-      gradient.addColorStop(0.45, 'rgba(160, 110, 255, 0.12)')
+      gradient.addColorStop(0.45, 'rgba(111, 196, 191, 0.1)')
       gradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
       context.fillStyle = gradient
       context.fillRect(0, 0, 256, 256)
@@ -159,7 +161,7 @@ function SceneContent({ isDark, animate, progress }: SceneContentProps) {
         />
         <Lightformer
           intensity={1.4}
-          color="#9fb8ff"
+          color="#9fd8d0"
           position={[6, -1, 2]}
           rotation-y={-Math.PI / 2}
           scale={[12, 3, 1]}

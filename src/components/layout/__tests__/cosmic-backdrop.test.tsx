@@ -30,3 +30,21 @@ describe('CosmicBackdrop', () => {
     expect(container.querySelector('svg [class*="animate-"]')).toBeNull()
   })
 })
+
+describe('CosmicBackdrop constellations', () => {
+  it('should draw four constellations with linked stars', () => {
+    const { container } = render(<CosmicBackdrop />)
+    const constellations = container.querySelectorAll('[data-constellation]')
+    expect(constellations).toHaveLength(4)
+    constellations.forEach((constellation) => {
+      expect(constellation.querySelectorAll('line').length).toBeGreaterThan(2)
+    })
+  })
+
+  it('should color stars with the zhu, huang and hollow tones', () => {
+    const { container } = render(<CosmicBackdrop />)
+    expect(container.querySelector('circle[fill="var(--zhu)"]')).not.toBeNull()
+    expect(container.querySelector('circle[fill="var(--huang)"]')).not.toBeNull()
+    expect(container.querySelector('circle[stroke="currentColor"]')).not.toBeNull()
+  })
+})

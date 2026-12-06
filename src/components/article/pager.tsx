@@ -55,7 +55,7 @@ function PagerContent({ currentPage, totalPages }: PagerProps) {
   if (totalPages <= 1) return null
 
   return (
-    <Pagination className="mt-12 font-mono [&_[data-active=true]]:border-gold/60 [&_[data-active=true]]:bg-gold/10 [&_[data-active=true]]:text-gold [&_[data-slot=pagination-link]:hover]:text-gold">
+    <Pagination className="mt-12 font-mono [&_[data-active=true]]:border-zhu/60 [&_[data-active=true]]:bg-zhu/10 [&_[data-active=true]]:text-zhu [&_[data-slot=pagination-link]:hover]:text-zhu">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious

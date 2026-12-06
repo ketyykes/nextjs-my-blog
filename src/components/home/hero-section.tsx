@@ -39,13 +39,14 @@ function HudLabel({
     <div
       className={`flex items-center gap-3 ${align === 'right' ? 'flex-row-reverse text-right' : ''}`}
     >
-      <CelestialIcon name={icon} className="size-7 text-gold" strokeWidth={1.25} />
+      <CelestialIcon name={icon} className="size-7 text-huang" strokeWidth={1.25} />
       <div>
-        <p className="font-display text-[11px] tracking-[0.35em] text-gold">
-          {latin}
-        </p>
-        <p className="mt-0.5 text-xs tracking-[0.2em] text-muted-foreground">
+        {/* 中文在上、拉丁學名在下，和各區標題的順序一致 */}
+        <p className="text-xs tracking-[0.2em] text-muted-foreground">
           {meaning}
+        </p>
+        <p className="mt-0.5 font-display text-[11px] tracking-[0.35em] text-huang">
+          {latin}
         </p>
       </div>
     </div>
@@ -74,7 +75,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative -mt-16 h-svh min-h-[640px] w-full overflow-hidden bg-parchment"
+      className="relative -mt-16 h-svh min-h-[640px] w-full overflow-hidden bg-ground"
     >
       {/* 3D 星系；沒有硬體 WebGL 時改顯示星點描繪的星系 */}
       <div className="absolute inset-0">
@@ -91,7 +92,7 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2 }}
-            className="absolute inset-x-0 top-[8%] flex h-[52%] justify-center text-gold"
+            className="absolute inset-x-0 top-[8%] flex h-[52%] justify-center text-foreground/70 dark:text-huang"
           >
             <GalaxyFallback className="h-full w-auto max-w-none" />
           </motion.div>
@@ -102,7 +103,7 @@ export function HeroSection() {
       <motion.div
         aria-hidden="true"
         style={{ scale: gridScale }}
-        className="pointer-events-none absolute left-1/2 top-[34%] size-[min(150vh,150vw)] md:top-[30%] -translate-x-1/2 -translate-y-1/2 text-gold opacity-30 [mask-image:radial-gradient(circle,black_25%,transparent_68%)] dark:opacity-20"
+        className="pointer-events-none absolute left-1/2 top-[34%] size-[min(150vh,150vw)] md:top-[30%] -translate-x-1/2 -translate-y-1/2 text-huang opacity-30 [mask-image:radial-gradient(circle,black_25%,transparent_68%)] dark:opacity-20"
       >
         <CelestialGrid className="size-full animate-orbit-slow motion-reduce:animate-none" />
       </motion.div>
@@ -115,25 +116,26 @@ export function HeroSection() {
         style={{ opacity: contentOpacity, y: contentY }}
         className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-end px-4 pb-[14vh] text-center md:pb-[12vh]"
       >
+        <ScrambleTitle
+          text="水土曜來了"
+          className="font-serif text-6xl font-black tracking-[0.04em] text-foreground sm:text-7xl md:text-[min(6rem,12svh)] lg:text-[min(8rem,14svh)]"
+        />
+
+        {/* 英文名放在標題下方，像圖鑑裡中文名下的學名 */}
         <motion.p
           initial={{ opacity: 0, letterSpacing: '0.2em' }}
           animate={{ opacity: 1, letterSpacing: '0.6em' }}
           transition={{ duration: 1.6, delay: 0.1, ease: EASE_OUT }}
-          className="-mr-[0.6em] font-display text-[11px] font-semibold text-gold [text-shadow:0_0_4px_var(--color-parchment),0_0_10px_var(--color-parchment),0_0_18px_var(--color-parchment)] md:text-xs"
+          className="-mr-[0.6em] mt-4 font-display text-[11px] font-semibold text-huang md:text-xs"
         >
           A TECH OBSERVATORY
         </motion.p>
-
-        <ScrambleTitle
-          text="水土曜來了"
-          className="mt-4 font-serif text-6xl font-black tracking-[0.04em] text-stone-900 sm:text-7xl md:text-[min(6rem,12svh)] lg:text-[min(8rem,14svh)] dark:text-white dark:[text-shadow:0_0_40px_rgba(226,194,122,0.35)]"
-        />
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.2, ease: EASE_OUT }}
-          className="mt-6 font-serif text-lg tracking-[0.25em] text-stone-700 md:text-2xl dark:text-slate-200"
+          className="mt-6 font-serif text-lg tracking-[0.25em] text-foreground/85 md:text-2xl"
         >
           邏輯與 BUG 的觀測紀錄
         </motion.p>
@@ -142,12 +144,12 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.5 }}
-          className="mt-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-stone-500 dark:text-slate-400"
+          className="mt-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-muted-foreground"
         >
           前端開發
-          <CelestialIcon name="star" className="size-2 text-gold" />
+          <CelestialIcon name="star" className="size-2 text-huang" />
           技術筆記
-          <CelestialIcon name="star" className="size-2 text-gold" />
+          <CelestialIcon name="star" className="size-2 text-huang" />
           攝影記錄
         </motion.p>
 
@@ -156,11 +158,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.8, ease: EASE_OUT }}
-          className="group pointer-events-auto mt-9 inline-flex items-center gap-3 rounded-full border border-gold/40 bg-background/30 px-7 py-3 text-sm tracking-[0.25em] text-foreground backdrop-blur-sm transition-colors duration-500 hover:border-gold hover:bg-gold/10"
+          className="group pointer-events-auto mt-9 inline-flex items-center gap-3 rounded-full border border-huang/40 bg-background/30 px-7 py-3 text-sm tracking-[0.25em] text-foreground backdrop-blur-sm transition-colors duration-500 hover:border-zhu hover:bg-zhu/10"
         >
           <CelestialIcon
             name="star"
-            className="size-3 text-gold transition-transform duration-700 group-hover:rotate-180"
+            className="size-3 text-huang transition-transform duration-700 group-hover:rotate-180"
           />
           開始觀測
         </motion.a>
@@ -199,8 +201,8 @@ export function HeroSection() {
         <span className="font-display text-[10px] tracking-[0.4em] text-muted-foreground">
           SCROLL
         </span>
-        <span className="relative h-12 w-px overflow-hidden bg-gold/20">
-          <span className="absolute inset-x-0 top-0 h-1/3 animate-comet bg-gradient-to-b from-transparent to-gold motion-reduce:animate-none" />
+        <span className="relative h-12 w-px overflow-hidden bg-huang/20">
+          <span className="absolute inset-x-0 top-0 h-1/3 animate-comet bg-gradient-to-b from-transparent to-huang motion-reduce:animate-none" />
         </span>
       </div>
     </section>

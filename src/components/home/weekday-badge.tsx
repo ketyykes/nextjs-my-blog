@@ -55,9 +55,9 @@ export function WeekdayBadge() {
 
   return (
     <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-muted-foreground">
-      <CelestialIcon name={weekday.icon} className="size-4 text-gold" />
+      <CelestialIcon name={weekday.icon} className="size-4 text-huang" />
       <span>今天是{weekday.name}</span>
-      <span className="text-gold/60">·</span>
+      <span className="text-huang/60">·</span>
       <span>{describeToday(day)}</span>
     </p>
   )

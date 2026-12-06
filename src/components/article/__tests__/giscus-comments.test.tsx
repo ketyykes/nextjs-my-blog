@@ -49,7 +49,7 @@ describe('GiscusComments', () => {
 
     render(<GiscusComments />)
     const giscus = screen.getByTestId('giscus')
-    expect(giscus).toHaveAttribute('theme', 'dark')
+    expect(giscus).toHaveAttribute('theme', 'transparent_dark')
   })
 
   it('should have correct repo configuration', () => {
