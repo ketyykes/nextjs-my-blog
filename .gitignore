@@ -47,3 +47,11 @@ next-env.d.ts
 
 # Claude Code local settings
 .claude/
+
+# Impeccable 本機設定（PRODUCT.md、DESIGN.md、.impeccable/design.json 需提交）
+.impeccable/config.local.json
+# Impeccable 設計過程的暫存檔（截圖、草稿、決策頁、偵測快取）
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/hook.cache.json
