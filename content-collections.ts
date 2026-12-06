@@ -5,6 +5,30 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { z } from 'zod'
+
+interface MarkdownNode {
+  type: string
+  lang?: string | null
+  meta?: string | null
+  children?: MarkdownNode[]
+}
+
+/**
+ * 去掉 Gatsby 舊語法的程式碼區塊參數，例如 ```javascript{numberLines: true}
+ *
+ * 這種寫法會被解析成語言「javascript{numberLines:」，Shiki 認不出來就不會上色；
+ * 只保留大括號前的語言名稱，文章內容不用改。
+ */
+function remarkStripGatsbyFenceMeta() {
+  const visit = (node: MarkdownNode) => {
+    if (node.type === 'code' && node.lang?.includes('{')) {
+      node.lang = node.lang.slice(0, node.lang.indexOf('{'))
+      node.meta = null
+    }
+    node.children?.forEach(visit)
+  }
+  return visit
+}
 import dayjs from 'dayjs'
 
 // 追蹤已使用的 slug，用於處理重複日期
@@ -49,7 +73,7 @@ const articles = defineCollection({
   }),
   transform: async (document, context) => {
     const html = await compileMarkdown(context, document, {
-      remarkPlugins: [remarkGfm],
+      remarkPlugins: [remarkGfm, remarkStripGatsbyFenceMeta],
       rehypePlugins: [
         rehypeSlug,
         [
